@@ -20,6 +20,7 @@ export function drawDrifter(l: Look, back: boolean): Pix {
   if (l.prop === 'cart') drawCart(p, back ? 4 : 42, 36);
   if (l.prop === 'cans') drawCanBag(p, back ? 4 : 44, 40);
   if (l.prop === 'bag') drawTrashBag(p, back ? 38 : 8, 26);
+  if (l.prop === 'tire') drawTire(p, back ? 2 : 40, 38);
   if (l.hairStyle === 'afro') p.oval(cx - 16, 1, 32, 26, l.hair);
   if (l.hairStyle === 'hood') p.oval(cx - 13, 6, 26, 28, darken(l.top, 0.85));
   if (l.hairStyle === 'long' || (l.hairStyle === 'bun' && !back)) p.rect(cx - 11, 12, 22, back ? 26 : 22, l.hair);
@@ -335,6 +336,27 @@ export function drawDrifter(l: Look, back: boolean): Pix {
         p.rect(handR.x + 2, handR.y - 7, 4, 3, 0xe0c040);
         p.set(handR.x + 4, handR.y - 9, 0xf08030);
         break;
+      case 'lantern':
+        p.rect(handR.x - 1, handR.y - 4, 2, 4, 0x505058);
+        p.rect(handR.x - 4, handR.y, 8, 10, 0x3c3c44);
+        p.rect(handR.x - 3, handR.y + 2, 6, 6, 0xf8d040);
+        p.rect(handR.x - 1, handR.y + 3, 2, 3, WHITE);
+        p.rect(handR.x - 5, handR.y + 10, 10, 2, 0x3c3c44);
+        break;
+      case 'gull':
+        p.oval(bx + bw - 6, torsoTop - 7, 13, 8, WHITE);
+        p.oval(bx + bw + 2, torsoTop - 11, 7, 6, WHITE);
+        p.rect(bx + bw + 8, torsoTop - 9, 3, 2, 0xe8b020);
+        p.set(bx + bw + 10, torsoTop - 8, 0xd03030);
+        p.rect(bx + bw + 5, torsoTop - 10, 1, 1, INK);
+        p.rect(bx + bw - 6, torsoTop - 6, 7, 3, 0xa8a8b0);
+        p.rect(bx + bw - 7, torsoTop - 5, 3, 2, INK);
+        break;
+      case 'ladle':
+        p.line(handR.x, handR.y, handR.x + 3, handR.y - 14, 0xa8a8b0, 2);
+        p.oval(handR.x - 1, handR.y - 19, 9, 6, 0xa8a8b0);
+        p.oval(handR.x + 1, handR.y - 18, 5, 3, 0x9c6c3c);
+        break;
       case 'bindle':
         break;
     }
@@ -348,12 +370,20 @@ export function drawDrifter(l: Look, back: boolean): Pix {
     p.set(kx + 9, torsoTop - 19, WHITE);
     p.set(kx + 6, torsoTop - 16, WHITE);
   }
+  if (back && l.prop === 'gull') p.oval(bx - 4, torsoTop - 7, 13, 8, WHITE);
   if (back && l.prop === 'pigeon') p.oval(bx - 4, torsoTop - 7, 12, 9, 0x8c8c9c);
   if (back && l.prop === 'guitar') p.line(cx - 12, torsoTop - 6, cx + 6, torsoTop + 16, 0x6c4024, 3);
 
   p.shade(0.78, [INK, WHITE]);
   p.outline(INK);
   return p;
+}
+
+function drawTire(p: Pix, x: number, y: number) {
+  p.oval(x, y, 22, 22, 0x2c2c30);
+  p.oval(x + 6, y + 6, 10, 10, 0x8c8c94);
+  p.oval(x + 8, y + 8, 6, 6, 0x5c5c64);
+  for (let i = 0; i < 4; i++) p.rect(x + 2 + i * 5, y + 1 + (i % 2) * 18, 2, 2, 0x404048);
 }
 
 function drawCart(p: Pix, x: number, y: number) {

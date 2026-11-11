@@ -16,6 +16,10 @@ export async function useItemOutside(ow: Overworld, id: ItemId) {
     await ow.ui.say('Walk up to a weak spot in a chain-link fence (the zip-tied part) and press A.');
     return;
   }
+  if (id === 'HANDTRUCK') {
+    await ow.ui.say('Walk up to a dumpster on wheels that is blocking the way and press A.');
+    return;
+  }
   if (def.kind === 'key') {
     ow.toggleSkate();
     return;

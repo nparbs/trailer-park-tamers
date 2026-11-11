@@ -89,7 +89,7 @@ The taped-off road east of Grimsby opens up once you beat Big Tony.
 - [x] Held items: Lucky Scratcher (double crit odds), Hip Flask (heals a quarter once under half HP), Toothbrush Shiv (+20% damage). Give from the BAG, take back from the crew menu
 - [x] Two save slots (both saved to the server when online) and an "erase it?" check before a new game overwrites one
 - [x] Move animations by type (bottle lob, chem bubbles, psycho rings, holy beam, claw marks, gunshot tracer and so on), plus glows for buffs and heals
-- [ ] The bridge east of the Bottoms is a "ROAD CLOSED" sign for now
+- [x] The bridge east of the Bottoms opens in v0.7
 
 ## v0.6: Polish pass ✅
 
@@ -106,8 +106,21 @@ The taped-off road east of Grimsby opens up once you beat Big Tony.
 
 ## v0.7: The rest of the map
 
-- [ ] Rail yard and freight trains (riding boxcars as fast travel)
-- [ ] The landfill (big encounter area, a Scrap-type boss)
+In progress. First slice (built, not yet play-tested or shipped): the bridge east of the Bottoms opens after Sal, the rail yard, the landfill and boss 3.
+
+- [x] The bridge: Duke's crew blocks it until you beat Sal, then it leads to THE RAIL YARD
+- [x] Rail yard: tracks, boxcars, a switch tower (OLD SPIKE teaches Hop a Freight, Rail Spike, Hobo Stew after you beat BUCK the yard bull) and a hobo jungle where COOKIE's stew heals you and sets your respawn
+- [x] Boxcar fast travel between Rail Yard Road, the rail yard and the landfill (each one becomes a stop once you've been there)
+- [x] County landfill: garbage mounds as encounter ground, methane vents, car hulks, a spur line
+- [x] Boss 3: DUKE the junk king in Duke's Salvage, three trainers before him. Badge: TETANUS SHOT. He gives you the HAND TRUCK
+- [x] Field item: the HAND TRUCK rolls dumpsters on wheels out of the way (one nook in the rail yard, one at the landfill)
+- [x] 12 new drifters (70 total) with two new evolution lines (Train Hopper Hal → Rail King Hal, Seagull Sue → Gull Queen Sue) and 12 new moves
+- [ ] Own music for the rail yard and landfill (they borrow camp/route2 and bottoms/corner for now)
+- [ ] Add the new fights to `npm run balance` and tune Duke (team is Hazel 22, Cliff 23, Cart King 23, Bulldozer Bob 26)
+- [ ] Play through in the browser and take screenshots (new tiles, props and sprites haven't been looked at yet)
+- [ ] Maybe a rival fight #3 and a dumpster nook back in Grimsby
+- [x] Rail yard and freight trains (riding boxcars as fast travel)
+- [x] The landfill (big encounter area, a Scrap-type boss)
 - [ ] Motel strip and truck stop
 - [ ] Downtown and the projects
 - [ ] Bosses 3 to 8, each with a type theme and a short story beat

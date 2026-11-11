@@ -123,6 +123,20 @@ export const MOVES = {
   TROLL_TOLL: { name: 'Troll Toll', type: 'FERAL', power: 65, acc: 100, pp: 15, stat: { who: 'foe', stat: 'spd', stages: -1, chance: 50 }, text: '"Gotta pay the troll toll!"' },
   PORCH_GRAB: { name: 'Porch Grab', type: 'SLICK', power: 55, acc: 100, pp: 20, priority: 1 },
 
+  // The rail yard and the landfill
+  RAIL_SPIKE: { name: 'Rail Spike', type: 'SCRAP', power: 75, acc: 95, pp: 15, text: 'Pried it right out of the tie.' },
+  HOP_FREIGHT: { name: 'Hop a Freight', type: 'STREET', power: 50, acc: 100, pp: 20, priority: 1, text: 'Caught it on the run.' },
+  HOBO_STEW: { name: 'Hobo Stew', type: 'STREET', power: 0, acc: 0, pp: 10, heal: 0.5, text: 'Everybody put something in. Nobody asks what.' },
+  TAG_IT: { name: 'Tag It', type: 'SLICK', power: 60, acc: 100, pp: 20, stat: { who: 'foe', stat: 'acc', stages: -1, chance: 30 }, text: 'Signed their name right across the face.' },
+  HUFF_PAINT: { name: 'Huff Paint', type: 'CHEM', power: 70, acc: 95, pp: 15, inflict: { status: 'wasted', chance: 20 }, text: 'Chrome. Always chrome.' },
+  BILLY_CLUB: { name: 'Billy Club', type: 'TOUGH', power: 65, acc: 100, pp: 20, stat: { who: 'foe', stat: 'def', stages: -1, chance: 20 } },
+  LANTERN: { name: 'Lantern Swing', type: 'PSYCHO', power: 65, acc: 100, pp: 15, stat: { who: 'foe', stat: 'acc', stages: -1, chance: 20 }, text: 'Swung it like a ghost would.' },
+  GULL_DIVE: { name: 'Gull Dive', type: 'FERAL', power: 70, acc: 95, pp: 15, highCrit: true, text: 'Took a french fry and part of an ear.' },
+  HOARD: { name: 'Hoard', type: 'SCRAP', power: 0, acc: 0, pp: 10, heal: 0.25, stat: { who: 'self', stat: 'def', stages: 1 }, text: 'Built a little fort out of newspapers.' },
+  MATTRESS: { name: 'Mattress Slam', type: 'TOUGH', power: 80, acc: 90, pp: 10, inflict: { status: 'out', chance: 10 }, text: 'Still has the tag on. Illegal to remove.' },
+  METHANE: { name: 'Methane Leak', type: 'CHEM', power: 0, acc: 85, pp: 15, inflict: { status: 'sick', chance: 100 }, text: 'The ground itself burped.' },
+  COMPACTOR: { name: 'Trash Compactor', type: 'SCRAP', power: 110, acc: 85, pp: 5, recoil: 0.2, text: 'Crunched them into a neat little cube.' },
+
   // Taught by tutors (src/data/tutors.ts), not learned by levelling.
   BONG_CLEAR: { name: 'Bong Clear', type: 'CHEM', power: 70, acc: 95, pp: 15, inflict: { status: 'out', chance: 20 }, text: 'Cleared the whole bowl and coughed it in their face.' },
   COUCH_LOCK: { name: 'Couch Lock', type: 'CHEM', power: 0, acc: 90, pp: 20, stat: { who: 'foe', stat: 'spd', stages: -2 }, text: "They sank into the cushions. They live there now." },

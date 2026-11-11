@@ -8,7 +8,8 @@ import { pickFromParty, shop, storage } from '../ui/screens';
 import { askNickname } from '../ui/nickname';
 import { displayName } from '../game/creature';
 import type { Overworld, Walker } from './Overworld';
-import { rival2Team } from '../data/maps';
+import { BOXCAR_STOPS, rival2Team } from '../data/maps';
+import { autosave } from '../net/sync';
 import { tutor } from './tutor';
 
 type Script = (ow: Overworld, n?: Walker) => Promise<void>;
@@ -360,9 +361,9 @@ export const SCRIPTS: Record<string, Script> = {
     await ui.say(`${G.name} got the SECURITY DEPOSIT!`);
     await ui.talk(
       "SAL: Everybody in the Bottoms'll back off you now. Don't let it go to your head. Heads are extra.",
-      "SAL: And that bridge out east? It ain't out. Somebody just doesn't want you crossing it.",
+      "SAL: And that bridge out east? It ain't out. DUKE'S boys just stripped the copper and put up a sign.",
+      "SAL: I'll make a call. Duke owes me rent on that bridge anyway. Go see the RAIL YARD. Tell 'em Sal sent you. Then run.",
     );
-    await ui.say("That's the end of THE BOTTOMS for now. Keep training. The bridge opens in a future update.");
   },
 
   async rival2(ow) {
@@ -424,6 +425,65 @@ export const SCRIPTS: Record<string, Script> = {
       }
       ow.removeNpc('rival2');
     }
+  },
+
+  async bridge_guard(ow) {
+    await ow.ui.talk(
+      "DUKE'S GUY: Bridge is out. ...No, it's fine. It's just out for YOU.",
+      "Nobody crosses into the rail yard unless they're somebody. Go get SAL'S say-so, then we'll talk.",
+    );
+  },
+
+  async boxcar(ow) {
+    const ui = ow.ui;
+    const here = ow.map.id;
+    const stops = BOXCAR_STOPS.filter((s) => s.map !== here && G.flags['stop_' + s.map]);
+    if (!stops.length) {
+      await ui.say("An empty boxcar with the door rolled open. It smells like old hay and older socks. The rails run east, out past THE BOTTOMS. Find where they go, and you can ride back.");
+      return;
+    }
+    const c = await ui.ask('An empty boxcar with the door open. Hop in and ride?', [...stops.map((s) => s.name), 'STAY']);
+    if (c >= stops.length) return;
+    const to = stops[c];
+    ui.close();
+    sfx('door');
+    await ui.say('You climbed in and sat on a pile of hay. Somewhere, a whistle blew. Clack-clack. Clack-clack...', 1600);
+    ui.close();
+    await ow.warpTo(to.map, to.x, to.y, 'left');
+    autosave();
+    await ui.say(`The boxcar shuddered to a stop. ${to.name}.`);
+  },
+
+  async stew(ow) {
+    const ui = ow.ui;
+    await ui.say("COOKIE: Pull up a crate. Stew's on. It's mostly beans. It's partly a boot. Your crew looks hungry.");
+    const yes = await ui.ask('Have a bowl of hobo stew?');
+    if (yes !== 0) return void (await ui.say("COOKIE: More for the boot."));
+    ui.close();
+    await healAnim(ow);
+    G.respawn = { map: 'railyard', x: 12, y: 16 };
+    await ui.say("COOKIE: There. Belly full, crew healed. If you get knocked flat out there, I'll drag ya back here.");
+  },
+
+  async after_duke(ow) {
+    const ui = ow.ui;
+    if (G.badges.includes('TETANUS SHOT')) return;
+    G.badges.push('TETANUS SHOT');
+    G.flags.badge3 = true;
+    await ui.say('DUKE: Fine. Take it. The TETANUS SHOT. Everybody who survives my yard gets one.');
+    sfx('caught');
+    await ui.say(`${G.name} got the TETANUS SHOT!`);
+    await ui.talk(
+      "DUKE: And take this HAND TRUCK. My boys park dumpsters on wheels in front of anything worth stealing. Now you can steal it first.",
+    );
+    sfx('levelup');
+    addItem('HANDTRUCK');
+    await ui.say(`${G.name} got the HAND TRUCK!`);
+    await ui.talk(
+      "DUKE: Face a dumpster on wheels and press A. There's a couple in the rail yard and out here. Maybe more in town.",
+      "DUKE: As for the road north... it's under about forty feet of my garbage. Give me a while. I'm a busy man.",
+    );
+    await ui.say("That's as far as the map goes for now. Keep training. The rest of the county opens in a future update.");
   },
 
   async after_tony(ow) {

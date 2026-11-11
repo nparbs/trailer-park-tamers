@@ -10,7 +10,8 @@ export interface Look {
   topStyle: 'tee' | 'coat' | 'vest' | 'hoodie' | 'robe' | 'army' | 'tank' | 'sweater';
   pants: number;
   prop?: 'bottle' | 'sign' | 'cart' | 'bible' | 'cans' | 'pigeon' | 'cat' | 'guitar' | 'pipe' | 'cards' | 'bag' | 'box' | 'scratchers' | 'paint' | 'bindle' | 'skateboard'
-    | 'gun' | 'joint' | 'forty' | 'handle' | 'pills' | 'beaker' | 'leaf' | 'phone' | 'saw' | 'loko' | 'crackpipe';
+    | 'gun' | 'joint' | 'forty' | 'handle' | 'pills' | 'beaker' | 'leaf' | 'phone' | 'saw' | 'loko' | 'crackpipe'
+    | 'lantern' | 'gull' | 'ladle' | 'tire';
   shades?: boolean;
   eyepatch?: boolean;
   big?: boolean;
@@ -402,6 +403,82 @@ export const SPECIES = {
     learnset: [[1, 'BITE'], [1, 'STARE'], [10, 'TROLL_TOLL'], [16, 'CHOKEHOLD'], [22, 'HAYMAKER']],
     look: { skin: SKIN.grey, hair: 0x5c6c3c, hairStyle: 'wild', top: 0x4c5c3c, topStyle: 'coat', pants: 0x3c3c34, prop: 'bag', big: true },
     dex: 'Lives under the overpass and charges anyone who walks through a dollar. She takes cigarettes.',
+  },
+  // ---------- the rail yard ----------
+  HAL: {
+    name: 'Train Hopper Hal', types: ['STREET', 'FERAL'], base: { hp: 55, atk: 60, def: 45, spd: 75 }, catchRate: 140, baseExp: 72,
+    learnset: [[1, 'SHOVE'], [1, 'HOP_FREIGHT'], [16, 'BITE'], [19, 'RAIL_SPIKE'], [24, 'CURB_STOMP']],
+    evolves: { level: 28, into: 'RAILKING' },
+    look: { skin: SKIN.tan, hair: 0x5c4030, hairStyle: 'cap', beard: 'full', top: 0x4c5c7c, topStyle: 'vest', pants: 0x3c4c6c, prop: 'bindle' },
+    dex: 'Has been to every state by freight. Has never once bought a ticket or known what state he was in.',
+  },
+  RAILKING: {
+    name: 'Rail King Hal', types: ['FERAL', 'TOUGH'], base: { hp: 80, atk: 90, def: 65, spd: 90 }, catchRate: 45, baseExp: 172,
+    learnset: [[1, 'HOP_FREIGHT'], [1, 'RAIL_SPIKE'], [28, 'HAYMAKER'], [34, 'BUM_RUSH']],
+    look: { skin: SKIN.tan, hair: 0xb8b0a0, hairStyle: 'cap', beard: 'long', top: 0x3c4c6c, topStyle: 'coat', pants: 0x2c3c5c, prop: 'bindle', big: true },
+    dex: 'Rode the rails for fifty years. The other hobos call him KING. The railroad calls him a trespasser.',
+  },
+  STU: {
+    name: 'Stewpot Stu', types: ['STREET', 'HOLY'], base: { hp: 80, atk: 45, def: 60, spd: 35 }, catchRate: 150, baseExp: 70,
+    learnset: [[1, 'SHOVE'], [1, 'HOBO_STEW'], [16, 'BIBLE_THUMP'], [20, 'SIGN_SLAP'], [25, 'HOLY_WATER']],
+    look: { skin: SKIN.ruddy, hair: 0x8c8c84, hairStyle: 'beanie', beard: 'full', top: 0x8c6c4c, topStyle: 'sweater', pants: 0x4c4c3c, prop: 'ladle', big: true },
+    dex: 'Keeps a pot going at the hobo jungle. Takes anything you bring. Has said grace over a boot.',
+  },
+  TIA: {
+    name: 'Freight Tagger Tia', types: ['SLICK', 'CHEM'], base: { hp: 50, atk: 65, def: 45, spd: 75 }, catchRate: 130, baseExp: 74,
+    learnset: [[1, 'SPIT'], [1, 'TAG_IT'], [17, 'FUMES'], [20, 'HUFF_PAINT'], [26, 'SUCKER_PUNCH']],
+    look: { skin: SKIN.brown, hair: 0xd04080, hairStyle: 'hood', top: 0x3c3c3c, topStyle: 'hoodie', pants: 0x5c5c6c, prop: 'paint' },
+    dex: 'Her name is on boxcars in forty states. Her real name is on none of them. Her mom thinks she is in college.',
+  },
+  BUCK: {
+    name: 'Yard Bull Buck', types: ['TOUGH', 'STRAPPED'], base: { hp: 70, atk: 70, def: 70, spd: 40 }, catchRate: 90, baseExp: 86,
+    learnset: [[1, 'BILLY_CLUB'], [1, 'WARNING_SHOT'], [18, 'HEADBUTT'], [22, 'PISTOL_WHIP'], [27, 'CHOKEHOLD']],
+    look: { skin: SKIN.pale, hair: 0x3c3c3c, hairStyle: 'cap', top: 0x3c3c5c, topStyle: 'army', pants: 0x2c2c3c, prop: 'gun', shades: true },
+    dex: 'Railroad security. Not a real cop. Has told you he is a real cop eleven times.',
+  },
+  LOU: {
+    name: 'Lantern Lou', types: ['PSYCHO', 'HOLY'], base: { hp: 55, atk: 60, def: 55, spd: 60 }, catchRate: 110, baseExp: 78,
+    learnset: [[1, 'STARE'], [1, 'LANTERN'], [17, 'SERMON'], [21, 'CONSPIRACY'], [27, 'BRIMSTONE']],
+    look: { skin: SKIN.grey, hair: 0xe0e0e0, hairStyle: 'long', beard: 'long', top: 0x2c3c34, topStyle: 'coat', pants: 0x2c2c2c, prop: 'lantern' },
+    dex: 'Walks the tracks at night swinging a lantern. Says he is waiting for a train that stopped running in 1971.',
+  },
+  // ---------- the landfill ----------
+  SUE: {
+    name: 'Seagull Sue', types: ['FERAL'], base: { hp: 50, atk: 60, def: 40, spd: 70 }, catchRate: 150, baseExp: 68,
+    learnset: [[1, 'SCRATCH'], [1, 'SCREECH'], [16, 'BITE'], [19, 'GULL_DIVE'], [24, 'PIGEON_STORM']],
+    evolves: { level: 27, into: 'GULLQUEEN' },
+    look: { skin: SKIN.pale, hair: 0xd8d0b0, hairStyle: 'wild', top: 0xe8e8e8, topStyle: 'coat', pants: 0x6c7c8c, prop: 'gull' },
+    dex: 'Feeds the gulls at the dump every morning. The gulls have started bringing her things. Mostly fries.',
+  },
+  GULLQUEEN: {
+    name: 'Gull Queen Sue', types: ['FERAL', 'SCRAP'], base: { hp: 70, atk: 85, def: 60, spd: 95 }, catchRate: 45, baseExp: 170,
+    learnset: [[1, 'GULL_DIVE'], [1, 'CAN_TOSS'], [27, 'HUBCAP'], [33, 'PIGEON_STORM']],
+    look: { skin: SKIN.pale, hair: 0xf0f0f0, hairStyle: 'wild', top: 0xd8d8d8, topStyle: 'robe', pants: 0x5c6c7c, prop: 'gull', big: true },
+    dex: 'Rules the landfill from a throne made of a recliner. Three hundred gulls answer to her. One of them is a pigeon in disguise.',
+  },
+  HAZEL: {
+    name: 'Hoarder Hazel', types: ['SCRAP', 'PSYCHO'], base: { hp: 70, atk: 50, def: 75, spd: 35 }, catchRate: 120, baseExp: 80,
+    learnset: [[1, 'CAN_TOSS'], [1, 'HOARD'], [17, 'RANT'], [21, 'HUBCAP'], [26, 'CONSPIRACY']],
+    look: { skin: SKIN.pale, hair: 0x9c8c9c, hairStyle: 'bun', top: 0x8c5c7c, topStyle: 'sweater', pants: 0x5c4c5c, prop: 'bag', shades: true },
+    dex: 'Comes to the dump to drop things off. Always leaves with more than she brought.',
+  },
+  MARTY: {
+    name: 'Mattress Marty', types: ['TOUGH'], base: { hp: 85, atk: 60, def: 80, spd: 25 }, catchRate: 130, baseExp: 78,
+    learnset: [[1, 'SHOVE'], [1, 'NAP'], [17, 'HEADBUTT'], [21, 'MATTRESS'], [27, 'HAYMAKER']],
+    look: { skin: SKIN.dark, hair: 0x302820, hairStyle: 'bald', beard: 'stubble', top: 0xe8e0c8, topStyle: 'tank', pants: 0x5c5c7c, big: true },
+    dex: 'Carries a king-size mattress everywhere in case he gets tired. He is always tired.',
+  },
+  MIKE: {
+    name: 'Methane Mike', types: ['CHEM', 'FERAL'], base: { hp: 60, atk: 65, def: 50, spd: 55 }, catchRate: 110, baseExp: 80,
+    learnset: [[1, 'FUMES'], [1, 'METHANE'], [17, 'BAD_TRIP'], [22, 'BITE'], [28, 'CHEM_BURN']],
+    look: { skin: 0xc8c890, hair: 0x6c6c3c, hairStyle: 'wild', beard: 'stubble', top: 0x6c7c3c, topStyle: 'army', pants: 0x4c4c34, prop: 'pipe' },
+    dex: 'Lives on top of a methane vent for the warmth. Do not light a cigarette near him. Do not light anything near him.',
+  },
+  BOB: {
+    name: 'Bulldozer Bob', types: ['SCRAP'], base: { hp: 90, atk: 90, def: 85, spd: 30 }, catchRate: 45, baseExp: 160,
+    learnset: [[1, 'CART_RAM'], [1, 'HOARD'], [20, 'RUSTY_PIPE'], [24, 'MATTRESS'], [30, 'COMPACTOR']],
+    look: { skin: SKIN.ruddy, hair: 0xe8c040, hairStyle: 'helmet', beard: 'full', top: 0xe8a020, topStyle: 'vest', pants: 0x3c4c6c, prop: 'tire', big: true },
+    dex: 'Used to drive the dozer at the dump. Got fired. Kept the dozer. Nobody has been brave enough to ask for it back.',
   },
 } satisfies Record<string, SpeciesDef>;
 

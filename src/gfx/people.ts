@@ -125,4 +125,9 @@ export const WALKERS: Record<string, WalkerLook> = {
   tattoo: { skin: 0xf0c8a0, hair: 0x40c060, top: 0x202020, pants: 0x303040, beard: 0x40c060 },
   nurse: { skin: 0xa86c40, hair: 0x302020, top: 0xe8e8f0, pants: 0xe8e8f0 },
   clerk2: { skin: 0xc8946c, hair: 0x202020, hat: 0xe8e8e8, top: 0xe8e8e8, pants: 0x3c3c48, beard: 0x202020 },
+  goon: { skin: 0xe0a880, hair: 0x3c3c3c, hat: 0xe8a020, top: 0xe87830, pants: 0x3c4c6c, beard: 0x3c3c3c },
+  tagger: { skin: 0xa86c40, hair: 0xd04080, top: 0x3c3c3c, pants: 0x5c5c6c, shoes: 0xe8e8e8 },
+  hobo: { skin: 0xd8a070, hair: 0x8c8c84, hat: 0x5c4c3c, top: 0x4c5c7c, pants: 0x3c4c6c, beard: 0x8c8c84 },
+  hobo2: { skin: 0x8c5c38, hair: 0x302820, hat: 0x6c3c3c, top: 0x8c6c4c, pants: 0x4c4c3c, beard: 0x302820 },
+  duke: { skin: 0xe0b088, hair: 0x5c4c3c, hat: 0xe8c040, top: 0x7c6c5c, pants: 0x3c3c48, shoes: 0x2c2c2c, beard: 0x5c4c3c },
 };

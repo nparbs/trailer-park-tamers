@@ -157,6 +157,45 @@ function shade(p: Pix) {
   p.rect(15, 0, 1, 16, 0x404046);
 }
 
+/** Track ballast in the rail yard. */
+function gravel(p: Pix) {
+  p.rect(0, 0, 16, 16, 0x9c9488);
+  p.speckle(0, 0, 16, 16, 0x7c7468, 0.22, 63);
+  p.speckle(0, 0, 16, 16, 0xbcb4a8, 0.12, 67);
+}
+/** Packed dirt and litter at the landfill. */
+function landfill(p: Pix) {
+  p.rect(0, 0, 16, 16, 0x9c8c68);
+  p.speckle(0, 0, 16, 16, 0x7c6c4c, 0.15, 83);
+  p.speckle(0, 0, 16, 16, 0xd8d0c0, 0.03, 87);
+  p.set(4, 11, 0xc04030);
+  p.set(12, 5, 0x5090c0);
+}
+function boxcar(p: Pix, half: 'left' | 'right', open: boolean, base = 0x8c3c2c) {
+  gravel(p);
+  p.rect(0, 1, 16, 12, base);
+  p.rect(0, 1, 16, 1, darken(base, 0.6));
+  for (let x = 2; x < 16; x += 4) p.rect(x, 2, 1, 11, darken(base, 0.8));
+  p.rect(0, 12, 16, 1, darken(base, 0.55));
+  if (half === 'left') p.rect(0, 1, 1, 12, darken(base, 0.55));
+  else p.rect(15, 1, 1, 12, darken(base, 0.55));
+  // wheels
+  p.rect(half === 'left' ? 2 : 9, 13, 5, 3, 0x2c2c30);
+  if (open) {
+    p.rect(1, 3, 9, 9, 0x1c1c20);
+    p.rect(1, 3, 9, 1, 0x3c3c40);
+    p.rect(10, 3, 1, 9, darken(base, 0.5));
+  } else {
+    p.rect(half === 'left' ? 9 : 1, 4, 6, 7, darken(base, 0.85));
+    p.rect(half === 'left' ? 11 : 3, 7, 2, 1, 0xc8c8c0);
+  }
+  // somebody's tag
+  if (half === 'right' && !open) {
+    p.rect(8, 9, 6, 2, 0xe8e8e8);
+    p.set(10, 8, 0xe040a0);
+  }
+}
+
 // ---------- outdoor legend ----------
 export const OUTDOOR: TileDef[] = [
   { ch: '.', draw: (p) => grass(p) },
@@ -599,6 +638,104 @@ export const OUTDOOR: TileDef[] = [
       p.line(5, 6, 10, 9, 0xd04878);
     },
   },
+  // ---- the rail yard and the landfill ----
+  { ch: '7', draw: gravel },
+  // A boxcar, two tiles wide. '[' ']' has its door open (you can ride it), '{' '}' is shut.
+  { ch: '[', solid: true, draw: (p) => boxcar(p, 'left', false) },
+  { ch: ']', solid: true, draw: (p) => boxcar(p, 'right', true) },
+  { ch: '{', solid: true, draw: (p) => boxcar(p, 'left', false, 0x3c5c7c) },
+  { ch: '}', solid: true, draw: (p) => boxcar(p, 'right', false, 0x3c5c7c) },
+  // A dumpster on wheels that a HAND TRUCK can roll out of the way, and the stained spot it leaves.
+  {
+    ch: '0', solid: true, draw: (p) => {
+      gravel(p);
+      p.rect(1, 3, 14, 10, 0x8c4c2c);
+      p.rect(1, 3, 14, 3, 0xa8603c);
+      p.rect(0, 2, 16, 2, 0x5c3018);
+      for (let x = 3; x < 14; x += 4) p.rect(x, 7, 2, 4, 0x6c381c);
+      p.rect(2, 13, 3, 3, 0x202024);
+      p.rect(11, 13, 3, 3, 0x202024);
+      p.rect(3, 14, 1, 1, 0x8c8c94);
+      p.rect(12, 14, 1, 1, 0x8c8c94);
+    },
+  },
+  {
+    ch: '8', draw: (p) => {
+      gravel(p);
+      p.oval(2, 4, 12, 9, 0x6c6450);
+      p.oval(4, 6, 6, 4, 0x5c5440);
+    },
+  },
+  // Garbage mounds you wade through at the landfill. Drifters live here.
+  {
+    ch: '9', enc: true, draw: (p) => {
+      landfill(p);
+      p.oval(1, 6, 8, 7, 0x5c6c4c);
+      p.oval(7, 2, 8, 8, 0x6c5c48);
+      p.rect(3, 4, 3, 2, 0xe0e0d0);
+      p.rect(11, 11, 3, 3, 0xd04030);
+      p.rect(9, 6, 2, 1, 0x40a0d0);
+      p.set(5, 12, 0xe8c040);
+      p.rect(12, 3, 2, 2, 0x303038);
+    },
+  },
+  // A big heap of garbage: walls of the landfill.
+  {
+    ch: '^', solid: true, draw: (p) => {
+      landfill(p);
+      p.trap(1, 15, 6, 10, 0, 16, 0x5c5444);
+      p.trap(3, 12, 6, 9, 2, 13, 0x6c6450);
+      p.rect(4, 8, 3, 2, 0xe0e0d0);
+      p.rect(9, 11, 3, 2, 0xd04030);
+      p.rect(7, 4, 2, 2, 0x40a0d0);
+      p.rect(2, 13, 2, 2, 0x303038);
+      p.set(11, 7, 0xe8c040);
+    },
+  },
+  // A rusted-out car on blocks.
+  {
+    ch: '*', solid: true, draw: (p) => {
+      landfill(p);
+      p.rect(1, 6, 14, 7, 0x9c5c3c);
+      p.rect(3, 3, 9, 4, 0x8c4c30);
+      p.rect(4, 4, 3, 2, 0x5c7c9c);
+      p.rect(8, 4, 3, 2, 0x5c7c9c);
+      p.speckle(1, 3, 14, 10, 0x6c3c20, 0.25, 61);
+      p.rect(2, 13, 3, 2, 0x8c8c94);
+      p.rect(11, 13, 3, 2, 0x8c8c94);
+    },
+  },
+  // Bridge deck and its rails over the creek.
+  {
+    ch: '&', draw: (p) => {
+      p.rect(0, 0, 16, 16, 0x8c6c48);
+      for (let x = 0; x < 16; x += 4) p.rect(x, 0, 1, 16, 0x6c4c30);
+      p.speckle(0, 0, 16, 16, 0x7c5c3c, 0.1, 71);
+      p.set(6, 5, 0x5c7048);
+      p.set(10, 11, 0x5c7048); // gaps where the copper used to be
+    },
+  },
+  {
+    ch: '(', solid: true, draw: (p) => {
+      p.rect(0, 0, 16, 16, 0x5c7048);
+      p.speckle(0, 0, 16, 16, 0x6c8458, 0.15, 77);
+      p.rect(0, 6, 16, 3, 0x8c6c48);
+      p.rect(0, 6, 16, 1, 0xa88860);
+      for (let x = 1; x < 16; x += 7) p.rect(x, 4, 2, 8, 0x6c4c30);
+    },
+  },
+  // A methane vent pipe sticking out of the landfill.
+  {
+    ch: '!', solid: true, draw: (p) => {
+      landfill(p);
+      p.rect(6, 3, 4, 12, 0x8c9094);
+      p.rect(5, 2, 6, 2, 0x6c7074);
+      p.rect(7, 3, 1, 12, 0xb8bcc0);
+      p.oval(4, 0, 4, 3, 0xc8d8a0);
+      p.oval(9, 0, 3, 2, 0xc8d8a0);
+    },
+  },
+  { ch: ';', draw: landfill },
   // Shaded concrete under the overpass, with a tent and a fire barrel version.
   { ch: 'U', draw: shade },
   { ch: '2', solid: true, draw: (p) => tent(p, shade) },

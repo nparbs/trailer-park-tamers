@@ -89,4 +89,21 @@ export const TUTORS: Record<string, TutorDef> = {
       { move: 'SMASH_GRAB', price: 1000, blurb: 'SLICK, power 80.' },
     ],
   },
+
+  tut_spike: {
+    name: 'OLD SPIKE',
+    hello: [
+      "OLD SPIKE: Rode the rails sixty years. Lost two toes and a wife to the Burlington Northern. Kept the toes.",
+      "I'll teach your crew the old ways. For a few bucks. Hobo's gotta eat.",
+    ],
+    pitch: "OLD SPIKE: What'll it be? The road teaches, I just collect.",
+    bye: 'OLD SPIKE: Suit yourself. The rails will still be here. Mostly.',
+    done: "OLD SPIKE: There. Now they'll never pay for a ticket again.",
+    needs: { flag: 'tr_tr_buck', text: "OLD SPIKE: Shh. The yard bull's watchin'. Get BUCK off my back first." },
+    lessons: [
+      { move: 'HOP_FREIGHT', price: 500, blurb: 'STREET, power 50. Always goes first.' },
+      { move: 'RAIL_SPIKE', price: 900, blurb: 'SCRAP, power 75.' },
+      { move: 'HOBO_STEW', price: 800, blurb: 'STREET. Heals half their health.' },
+    ],
+  },
 };

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { encountersFor, getMap, type MapDef, type NpcDef, type TrainerDef } from '../data/maps';
+import { BOXCAR_STOPS, encountersFor, getMap, type MapDef, type NpcDef, type TrainerDef } from '../data/maps';
 import { item, type ItemId } from '../data/items';
 import { dayNumber, isNight, phase, PHASE_TINT, type Phase } from '../game/time';
 import { type SpeciesId } from '../data/species';
@@ -94,8 +94,13 @@ export class Overworld extends Phaser.Scene {
 
     const idx = tileIndex(this.legend);
     this.tileIdx = idx;
-    // Fences you've cut stay cut.
-    this.rows = this.map.rows.map((r, y) => [...r].map((ch, x) => (ch === CUTTABLE && G.flags[cutFlag(id, x, y)] ? CUT : ch)).join(''));
+    // Fences you've cut stay cut, and dumpsters you've rolled away stay moved.
+    this.rows = this.map.rows.map((r, y) =>
+      [...r]
+        .map((ch, x) => (ch === CUTTABLE && G.flags[cutFlag(id, x, y)] ? CUT : ch === SHOVABLE && G.flags[shoveFlag(id, x, y)] ? SHOVED : ch))
+        .join(''),
+    );
+    if (BOXCAR_STOPS.some((b) => b.map === id)) G.flags['stop_' + id] = true;
     const data = this.rows.map((r) => [...r].map((ch) => idx.get(ch) ?? 0));
     const tm = this.make.tilemap({ data, tileWidth: TS, tileHeight: TS });
     const ts = tm.addTilesetImage(this.map.indoor ? 'tiles-in' : 'tiles-out', this.map.indoor ? 'tiles-in' : 'tiles-out', TS, TS, 0, 0)!;
@@ -535,6 +540,7 @@ export class Overworld extends Phaser.Scene {
     const ch = this.rows[fy]?.[fx];
     if (this.map.indoor || !ch) return;
     if (ch === CUTTABLE) await this.cutFence(fx, fy);
+    else if (ch === SHOVABLE) await this.shoveDumpster(fx, fy);
     else if (TRASH.includes(ch)) await this.searchTrash(fx, fy, ch);
   }
 
@@ -554,6 +560,24 @@ export class Overworld extends Phaser.Scene {
     this.layer?.putTileAt(this.tileIdx.get(CUT) ?? 0, x, y);
     await this.ui.wait(250);
     await this.ui.say(`${G.name} snipped the ties and peeled the fence back!`);
+  }
+
+  /** A dumpster on wheels: the HAND TRUCK rolls it out of the way for good. */
+  private async shoveDumpster(x: number, y: number) {
+    if (!G.bag.HANDTRUCK) {
+      await this.ui.say("A dumpster on rusty wheels, parked right in the way. It won't budge by hand. You'd need something to get under it.");
+      return;
+    }
+    const yes = await this.ui.ask('A dumpster on wheels. Roll it out of the way with the HAND TRUCK?');
+    if (yes !== 0) return;
+    this.ui.close();
+    sfx('dig');
+    G.flags[shoveFlag(this.map.id, x, y)] = true;
+    this.rows[y] = this.rows[y].slice(0, x) + SHOVED + this.rows[y].slice(x + 1);
+    this.layer?.putTileAt(this.tileIdx.get(SHOVED) ?? 0, x, y);
+    this.cameras.main.shake(180, 0.004);
+    await this.ui.wait(250);
+    await this.ui.say(`${G.name} tipped the dumpster onto the HAND TRUCK and rolled it off with a horrible screech!`);
   }
 
   /**
@@ -855,6 +879,10 @@ export class Overworld extends Phaser.Scene {
 const CUTTABLE = '5';
 const CUT = '6';
 const cutFlag = (map: string, x: number, y: number) => `cut_${map}_${x}_${y}`;
+const SHOVABLE = '0';
+const SHOVED = '8';
+const shoveFlag = (map: string, x: number, y: number) => `shove_${map}_${x}_${y}`;
+
 
 /** Outdoor tiles you can dig through: trash piles, dumpsters and sidewalk bins. */
 const TRASH = '%Dt';
