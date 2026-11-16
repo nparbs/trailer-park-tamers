@@ -32,8 +32,14 @@ const MIME: Record<string, string> = {
 };
 
 function serveStatic(req: http.IncomingMessage, res: http.ServerResponse) {
-  const url = new URL(req.url ?? '/', 'http://x');
-  let rel = decodeURIComponent(url.pathname);
+  let rel: string;
+  try {
+    rel = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  } catch {
+    // A request target that is not a URL (//) or has a bad escape (/%E0) would otherwise throw out of the request handler and stop the server.
+    res.writeHead(400).end();
+    return;
+  }
   if (rel.endsWith('/')) rel += 'index.html';
   const file = path.resolve(STATIC_DIR, '.' + rel);
   if (!file.startsWith(STATIC_DIR + path.sep) && file !== STATIC_DIR) {
@@ -82,10 +88,15 @@ function clientIp(req: http.IncomingMessage) {
 }
 
 server.on('upgrade', (req, socket, head) => {
-  const url = new URL(req.url ?? '/', 'http://x');
+  let pathname = '';
+  try {
+    pathname = new URL(req.url ?? '/', 'http://x').pathname;
+  } catch {
+    // A request target like // is not a URL. Left empty, it is refused below; uncaught, the throw would stop the server.
+  }
   const origin = req.headers.origin ?? '';
   const ip = clientIp(req);
-  if (url.pathname !== '/ws' || (ALLOWED.length && !ALLOWED.includes(origin)) || (perIp.get(ip) ?? 0) >= MAX_PER_IP) {
+  if (pathname !== '/ws' ||(ALLOWED.length && !ALLOWED.includes(origin)) || (perIp.get(ip) ?? 0) >= MAX_PER_IP) {
     socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');
     socket.destroy();
     return;
@@ -98,6 +109,8 @@ server.on('upgrade', (req, socket, head) => {
     let last = Date.now();
     let alive = true;
     ws.on('pong', () => (alive = true));
+    // Without a listener, a protocol error (oversized or malformed frame) is thrown and stops the server.
+    ws.on('error', (e) => console.warn('ws error', ip, e.message));
     const ping = setInterval(() => {
       if (!alive) return ws.terminate();
       alive = false;

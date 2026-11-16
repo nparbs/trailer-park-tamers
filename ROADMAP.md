@@ -179,3 +179,12 @@ Not committed, just worth remembering.
 - A daily soup kitchen menu that gives a small buff
 - Weather: rain makes Booze types stronger and Holy types preachier
 - Drifters with two forms depending on whether they've been fed today
+
+## Code review (2026-11-15)
+
+A short, partial read of the code (mostly server and network paths), not a full audit.
+Fixes are on the `v0.7-rail-yard` branch and were not yet committed or shipped when this was written, so the live site still has both.
+
+- [x] A request for a malformed path (`/%E0` or `//`) threw inside the request handler and stopped the server. It now answers 400.
+- [x] Player sockets had no `error` listener, so an oversized or malformed frame stopped the server. Listener added.
+- Read without finding bugs: `game/battle.ts`, `game/creature.ts`, `net/protocol.ts` against `net/client.ts`, save loading in `game/state.ts`.
