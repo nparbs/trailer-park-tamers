@@ -438,9 +438,9 @@ export const MAPS: Record<string, MapDef> = {
       'T:"""""":"""":_|=_nnnnn=HJHJH==T',
       'T##"""""v::::x_|=_nnnnn=HJOJH==T',
       'T.5:::::::::::_|=______________T',
-      'TTTTTTTTTTTTTT_|=_TTTTTTTTTTTTTT',
-      'TTTTTTTTTTTTTT_|=_TTTTTTTTTTTTTT',
-      'TTTTTTTTTTTTTT_|=_TTTTTTTTTTTTTT',
+      'TTTTTTTTTTTTTT_|=_TTTTTTTT0TTTTT',
+      'TTTTTTTTTTTTTT_|=_TTTTT:::::TTTT',
+      'TTTTTTTTTTTTTT_|=_TTTTT:::::TTTT',
     ],
     warps: [
       { x: 14, y: 25, w: 4, to: 'route1', tx: 8, ty: 1 },
@@ -452,6 +452,8 @@ export const MAPS: Record<string, MapDef> = {
       { x: 31, y: 8, h: 2, to: 'bottoms', tx: 1, ty: 8 },
     ],
     npcs: [
+      { id: 'it_town_nook1', x: 25, y: 24, look: 'item', item: 'DEFIB' },
+      { id: 'it_town_nook2', x: 27, y: 25, look: 'item', item: 'CASSEROLE' },
       { id: 'cop', x: 28, y: 8, look: 'cop', dir: 'left', script: 'cop', when: (f) => !f.badge1 },
       { id: 'cop2', x: 28, y: 9, look: 'cop', dir: 'left', script: 'cop', when: (f) => !f.badge1 },
       { id: 'cop3', x: 28, y: 7, look: 'cop', dir: 'down', script: 'cop', when: (f) => !!f.badge1 },

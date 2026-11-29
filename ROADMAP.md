@@ -115,10 +115,10 @@ In progress. First slice (built, not yet play-tested or shipped): the bridge eas
 - [x] Boss 3: DUKE the junk king in Duke's Salvage, three trainers before him. Badge: TETANUS SHOT. He gives you the HAND TRUCK
 - [x] Field item: the HAND TRUCK rolls dumpsters on wheels out of the way (one nook in the rail yard, one at the landfill)
 - [x] 12 new drifters (70 total) with two new evolution lines (Train Hopper Hal → Rail King Hal, Seagull Sue → Gull Queen Sue) and 12 new moves
-- [ ] Own music for the rail yard and landfill (they borrow camp/route2 and bottoms/corner for now)
-- [ ] Add the new fights to `npm run balance` and tune Duke (team is Hazel 22, Cliff 23, Cart King 23, Bulldozer Bob 26)
-- [ ] Play through in the browser and take screenshots (new tiles, props and sprites haven't been looked at yet)
-- [ ] Maybe a rival fight #3 and a dumpster nook back in Grimsby
+- [x] Own music for the rail yard (`freight`) and landfill (`dump`)
+- [x] New fights added to `npm run balance`; Duke tuned from 7-8% to about 45% first-try wins (team is now Hazel 19, Cliff 20, Cart King 20, Bulldozer Bob 22)
+- [x] Looked at every new map in headless Chrome at desktop, 640x360 and 360x640 (not played by a person)
+- [x] Rival fight #3 in the rail yard after Sal, and a hand-truck dumpster nook in Grimsby (south edge, past the dumpster lot)
 - [x] Rail yard and freight trains (riding boxcars as fast travel)
 - [x] The landfill (big encounter area, a Scrap-type boss)
 - [ ] Motel strip and truck stop

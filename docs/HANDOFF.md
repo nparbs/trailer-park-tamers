@@ -1,0 +1,31 @@
+# Handoff: v0.7 finish (branch `v0.7-finish`)
+
+## State
+- v0.6.0 is live. `main` has v0.7 slice 1 (bridge, rail yard, landfill, DUKE, 12 drifters), unshipped.
+- Branch `v0.7-finish` (pushed, cut from main) finishes the open v0.7 items. Not merged, version not bumped, not shipped.
+- `npm run typecheck`, `npm test` (247 tests) and `npm run build` pass.
+
+## What changed
+- **Balance**: `scripts/balance.ts` now plays rail yard, tower, landfill and salvage fights (Vern, Rae, Choo-Choo, Slim, BUCK, Maureen, Earl, Tucker, Mags, Rocco, Dottie, DUKE) and the new rival 3, with heals and shop stops between.
+  - Duke first-try wins (light/normal/heavy rows, all starters): before 7% / 7% / 8% (team 22/23/23/26, ~10 tries on average). After 45% / 45% / 48% (team Hazel 19, Cliff 20, Cart King 20, Bob 22, ~2.7 tries). By starter on heavy: WILLIE 41%, AMOS 76%, PETE 27%.
+  - Other new fights (heavy): Vern 99, Rae 95, Choo-Choo 100, Slim ~96, BUCK 100, Maureen 100, Earl ~99, Tucker 95, Mags 91, Rocco 81, Dottie 84. BUCK and the early yard fights are trivial because the sim's lead is over Lv 24 by then; left alone.
+  - Rival 3 (Hal 17, Tia 17, evolved starter 20): about 50% on the heavy row.
+- **Music**: new tracks `freight` (rail yard, D dorian, chugging rhythm, harmonica-ish lead) and `dump` (landfill, C# phrygian, heavy and sour, a reversing-truck beeper). Both in `src/audio/sound.ts`, set as the maps' music.
+- **Rival fight #3**: `rival3` script and NPC/trigger in the rail yard (after Sal), `rival3Team` in maps.ts, reward 900 and 3 DUCT TAPE. Shared `rivalApproach` / `rivalLeaves` helpers also used by rival 2.
+- **Grimsby nook**: a hand-truck dumpster at the south edge of Grimsby (x26, y23) hides a fenced-off clearing with DEFIB and CASSEROLE.
+- **Bug fixed**: in the rail yard the bum NPC stood on the only tile you could use to reach the nook's dumpster. Moved him; `tests/maps.test.ts` now fails if a dumpster on wheels has fewer than two open sides.
+
+## What was checked, and how
+- Headless Chrome (playwright, fresh dev server on :5201, jumping straight to maps with `window.tpt`): screenshots of the bridge, rail yard (tracks, boxcars, hobo jungle, tents, fire barrel), switch tower, boxcar menu, landfill (mounds, vents, office, nook), Duke's Salvage, Duke's intro and first battle screens, OLD SPIKE's tutor text, rail yard and Grimsby nooks (hand truck rolled the dumpster away), rival 3 walking up. Sizes: 960x640 desktop, 640x360, 360x640 (touch, with the pad). No console errors besides one 404 (favicon-style, not investigated).
+- Music rendered offline through `renderTrackWav`: both new tracks produce sound at similar levels to `bottoms` (peak 10-12k of 32k). Track loop lengths are aligned (64 steps).
+- Text: dialogue auto-pages, and no new species or trainer name is longer than existing ones, so no new overflow cases.
+
+## Not checked
+- Nobody has played it start to finish, and nobody has listened to the new tracks (only rendered and measured them). Feel, difficulty by hand and real phones are untested.
+- The rail yard lamppost sits on a pale concrete pad on the gravel (the lamp tile always draws a sidewalk). Looks like a pad, not broken; left as is.
+- Full boxcar ride between stops, the hand-truck nook items in the landfill, and Duke's later battle turns were not clicked through.
+- Multiplayer, saves with the new flags (`rival3`) over the server.
+
+## Next
+- Ship when ready: bump the version, `npm run ship`.
+- Remaining v0.7 items: motel strip and truck stop, downtown and projects, bosses 4-8.
