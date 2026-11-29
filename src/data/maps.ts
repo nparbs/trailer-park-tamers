@@ -1126,7 +1126,7 @@ export const MAPS: Record<string, MapDef> = {
       {
         id: 'duke', x: 5, y: 2, look: 'duke', dir: 'down',
         trainer: {
-          cls: 'JUNK KING', name: 'DUKE', boss: true, team: [['HAZEL', 22], ['CLIFF', 23], ['CARTKING', 23], ['BOB', 26]], sight: 0,
+          cls: 'JUNK KING', name: 'DUKE', boss: true, team: [['HAZEL', 19], ['CLIFF', 20], ['CARTKING', 20], ['BOB', 22]], sight: 0,
           intro: ["So you're the kid who walked over MY bridge. You know what that bridge is worth? By the pound?", 'Every wire in the Bottoms, every pipe in Grimsby, every spike on that track. It all ends up here, with me.', "Nothing's trash till DUKE says it's trash. And kid? You're looking pretty disposable."],
           lose: '...Huh. Guess I had you priced wrong.',
           after: "Keep the TETANUS SHOT. You're gonna need it if you keep climbing around in my junk.",

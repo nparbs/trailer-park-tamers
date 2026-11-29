@@ -53,6 +53,8 @@ function story(starter: SpeciesId): Step[] {
   const lot = MAPS.town.enc2!.enc;
   const under = MAPS.bottoms.enc!;
   const lot2 = MAPS.bottoms.enc2!.enc;
+  const yard = MAPS.railyard.enc!;
+  const fill = MAPS.landfill.enc!;
   return [
     { kind: 'fight', label: 'rival 1', team: [[rp, 5]], reward: 50 },
     { kind: 'heal' },
@@ -100,6 +102,32 @@ function story(starter: SpeciesId): Step[] {
     { kind: 'heal' },
     T('slum', 'sal', 'SAL'),
     { kind: 'mark', label: 'after Sal' },
+    { kind: 'heal' },
+    { kind: 'shop' },
+    { kind: 'wild', enc: yard, mult: 0.5 },
+    { kind: 'catch', enc: yard },
+    T('railyard', 'tr_goon', 'Vern'),
+    T('railyard', 'tr_rae', 'Rae'),
+    { kind: 'wild', enc: yard, mult: 0.5 },
+    T('railyard', 'tr_charlie', 'Choo-Choo'),
+    T('railyard', 'tr_slim', 'Slim'),
+    { kind: 'heal' },
+    T('tower', 'tr_buck', 'BUCK'),
+    { kind: 'mark', label: 'after Buck' },
+    { kind: 'heal' },
+    { kind: 'shop' },
+    { kind: 'wild', enc: fill, mult: 0.5 },
+    { kind: 'catch', enc: fill },
+    T('landfill', 'tr_maureen', 'Maureen'),
+    T('landfill', 'tr_earl', 'Earl'),
+    T('landfill', 'tr_tucker', 'Tucker'),
+    { kind: 'heal' },
+    T('salvage', 'tr_mags', 'Mags'),
+    T('salvage', 'tr_rocco', 'Rocco'),
+    T('salvage', 'tr_dottie', 'Dottie'),
+    { kind: 'heal' },
+    T('salvage', 'duke', 'DUKE'),
+    { kind: 'mark', label: 'after Duke' },
   ];
 }
 
@@ -238,7 +266,7 @@ function run(starter: SpeciesId, wildPerArea: number): Result {
         money -= Math.floor(money / 2);
         healAll();
         wild(MAPS.route1.enc!, 0);
-        const area = st.team[0][1] >= 10 ? MAPS.bottoms.enc! : st.team[0][1] >= 6 ? MAPS.town.enc! : MAPS.route1.enc!;
+        const area = st.team[0][1] >= 15 ? MAPS.railyard.enc! : st.team[0][1] >= 10 ? MAPS.bottoms.enc! : st.team[0][1] >= 6 ? MAPS.town.enc! : MAPS.route1.enc!;
         wild(area, 4);
         healAll();
         if (tries > 20) break;
