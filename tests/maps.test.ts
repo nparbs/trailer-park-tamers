@@ -94,6 +94,18 @@ describe('maps', () => {
         }
       });
 
+      it('leaves both sides of every dumpster on wheels open, so nobody blocks the way in', () => {
+        m.rows.forEach((r, y) =>
+          [...r].forEach((ch, x) => {
+            if (ch !== '0' || m.indoor) return;
+            const free = [[-1, 0], [1, 0], [0, -1], [0, 1]].filter(
+              ([dx, dy]) => walkable(x + dx, y + dy) && !m.npcs.some((n) => n.x === x + dx && n.y === y + dy),
+            );
+            expect(free.length, `dumpster ${x},${y} is boxed in`).toBeGreaterThanOrEqual(2);
+          }),
+        );
+      });
+
       it('puts zip-tied fences between two walkable tiles', () => {
         m.rows.forEach((r, y) =>
           [...r].forEach((ch, x) => {

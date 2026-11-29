@@ -8,7 +8,7 @@ import { pickFromParty, shop, storage } from '../ui/screens';
 import { askNickname } from '../ui/nickname';
 import { displayName } from '../game/creature';
 import type { Overworld, Walker } from './Overworld';
-import { BOXCAR_STOPS, rival2Team } from '../data/maps';
+import { BOXCAR_STOPS, rival2Team, rival3Team } from '../data/maps';
 import { autosave } from '../net/sync';
 import { tutor } from './tutor';
 
@@ -34,6 +34,37 @@ async function daleGivesDex(ow: Overworld) {
     'UNCLE DALE: Last thing. Up in GRIMSBY there\'s a fella named BIG TONY. Runs the whole block out of a trap house.',
     "Beat him and you'll have real STREET CRED. Then we're in business.",
   );
+}
+
+/** Your cousin walks up to you and faces you. */
+async function rivalApproach(ow: Overworld, rival: Walker | undefined) {
+  const p = ow.player;
+  if (!rival) return;
+  const near = () => Math.abs(rival.x - p.x) + Math.abs(rival.y - p.y) <= 1;
+  while (!near() && rival.x > p.x + 1) await ow.walk(rival, 'left', 1);
+  while (!near() && rival.y > p.y) await ow.walk(rival, 'up', 1);
+  while (!near() && rival.y < p.y) await ow.walk(rival, 'down', 1);
+  ow.setFacing(rival, rival.x > p.x ? 'left' : rival.x < p.x ? 'right' : rival.y > p.y ? 'up' : 'down');
+  ow.setFacing(p, rival.x > p.x ? 'right' : rival.x < p.x ? 'left' : rival.y > p.y ? 'down' : 'up');
+}
+
+/** After a win he storms off (right, down or up, whichever isn't blocked) and is gone. */
+async function rivalLeaves(ow: Overworld, rival: Walker | undefined, id: string) {
+  if (!rival) return;
+  for (let i = 0; i < 6; i++) {
+    const dirs = ['right', 'down', 'up'] as const;
+    let moved = false;
+    for (const d of dirs) {
+      const [dx, dy] = d === 'right' ? [1, 0] : d === 'down' ? [0, 1] : [0, -1];
+      if (!ow.blocked(rival.x + dx, rival.y + dy, rival)) {
+        await ow.walk(rival, d, 1, 160);
+        moved = true;
+        break;
+      }
+    }
+    if (!moved) break;
+  }
+  ow.removeNpc(id);
 }
 
 export const SCRIPTS: Record<string, Script> = {
@@ -370,18 +401,10 @@ export const SCRIPTS: Record<string, Script> = {
     const ui = ow.ui;
     if (G.flags.rival2) return;
     const rival = ow.npc('rival2');
-    const p = ow.player;
     ui.close();
     await ui.say(`${G.rival}: CUZ! Hold up!`);
     ui.close();
-    if (rival) {
-      const near = () => Math.abs(rival.x - p.x) + Math.abs(rival.y - p.y) <= 1;
-      while (!near() && rival.x > p.x + 1) await ow.walk(rival, 'left', 1);
-      while (!near() && rival.y > p.y) await ow.walk(rival, 'up', 1);
-      while (!near() && rival.y < p.y) await ow.walk(rival, 'down', 1);
-      ow.setFacing(rival, rival.x > p.x ? 'left' : rival.x < p.x ? 'right' : rival.y > p.y ? 'up' : 'down');
-      ow.setFacing(p, rival.x > p.x ? 'right' : rival.x < p.x ? 'left' : rival.y > p.y ? 'down' : 'up');
-    }
+    await rivalApproach(ow, rival);
     await ui.talk(
       `${G.rival}: Heard you took down BIG TONY. Everybody's talkin' about it. NOBODY'S talkin' about me.`,
       "I been livin' under this bridge for a WEEK trainin'. My crew eats out of a dumpster now. They LOVE it.",
@@ -409,22 +432,44 @@ export const SCRIPTS: Record<string, Script> = {
     await ui.say(`${G.name} got a LUCKY SCRATCHER!`);
     await ui.say(`${G.rival}: Give it to one of your crew. Crits for days. Smell ya later, cuz!`);
     ui.close();
-    if (rival) {
-      for (let i = 0; i < 6; i++) {
-        const dirs = ['right', 'down', 'up'] as const;
-        let moved = false;
-        for (const d of dirs) {
-          const [dx, dy] = d === 'right' ? [1, 0] : d === 'down' ? [0, 1] : [0, -1];
-          if (!ow.blocked(rival.x + dx, rival.y + dy, rival)) {
-            await ow.walk(rival, d, 1, 160);
-            moved = true;
-            break;
-          }
-        }
-        if (!moved) break;
-      }
-      ow.removeNpc('rival2');
-    }
+    await rivalLeaves(ow, rival, 'rival2');
+  },
+
+  async rival3(ow) {
+    const ui = ow.ui;
+    if (G.flags.rival3) return;
+    const rival = ow.npc('rival3');
+    ui.close();
+    await ui.say(`${G.rival}: CUZ! Over here! Don't walk past me, I can SEE you!`);
+    ui.close();
+    await rivalApproach(ow, rival);
+    await ui.talk(
+      `${G.rival}: So you beat Sal. Big deal. I hopped a freight to get here. Got a splinter in a place I won't discuss.`,
+      "I been hangin' with the hobos. They taught me everything. Mostly how to sleep standin' up.",
+      "Duke's up the track. I'm gonna beat him FIRST. But I gotta get past you first. Which I will. Right now.",
+    );
+    ui.close();
+    const mine = (['WILLIE', 'AMOS', 'PETE'] as SpeciesId[]).find((sp) => G.flags['starter_' + sp]) ?? 'WILLIE';
+    const evo = (species(RIVAL_PICK[mine]).evolves?.into ?? RIVAL_PICK[mine]) as SpeciesId;
+    const team = rival3Team(evo);
+    const result = await ow.battle({
+      enemy: team.map(([sp, lv]) => makeDrifter(sp, lv)),
+      wild: false,
+      trainer: { cls: 'COUSIN', name: G.rival, team, sight: 0, intro: [], lose: 'The hobos said I was ready! The hobos lie!', after: '', reward: 900 },
+      trainerLook: 'rival',
+    });
+    if (result !== 'win') return;
+    G.flags.rival3 = true;
+    await ui.talk(
+      `${G.rival}: Okay. OKAY. You win again. I'm startin' to think it's not luck.`,
+      "Here. Choo-Choo gave me these. Said they hold anything together. Said that about his marriage, too.",
+    );
+    sfx('levelup');
+    addItem('TAPE', 3);
+    await ui.say(`${G.name} got 3 DUCT TAPE!`);
+    await ui.say(`${G.rival}: Go get Duke. Tell him I'm comin' for his crown. His hubcap. Whatever. Smell ya later, cuz!`);
+    ui.close();
+    await rivalLeaves(ow, rival, 'rival3');
   },
 
   async bridge_guard(ow) {

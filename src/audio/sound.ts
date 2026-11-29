@@ -393,6 +393,29 @@ const TRACKS: Record<string, Track> = {
       { wave: 'hat', vol: 0.03, notes: 'x . x . x . x x x . x . x . x . x . x . x . x x x . x . x . x .' },
     ],
   },
+  // The rail yard: a lonely harmonica-ish lead over a chugging freight rhythm. D dorian.
+  freight: {
+    bpm: 104,
+    voices: [
+      { wave: 'triangle', vol: 0.24, notes: 'D2 . D3 . D2 . A2 . D2 . D3 . D2 . A2 . G2 . G3 . G2 . D3 . G2 . G3 . G2 . D3 . D2 . D3 . D2 . A2 . C3 . C4 . C3 . G2 . A2 . A3 . A2 . E3 . A2 . A2 . A2 . C#3 E3' },
+      { wave: 'square', vol: 0.055, notes: 'F4 - A4 - D5 - C5 A4 A4 - - - . . . . B4 - D5 - G5 - F5 D5 D5 - - - . . . . F4 - A4 - D5 - E5 F5 E5 - C5 - G4 - E4 - A4 - C5 - E5 - D5 C5 A4 - - - - - . .' },
+      { wave: 'hat', vol: 0.035, notes: 'x x . x x x . x' },
+      { wave: 'kick', vol: 0.3, notes: 'x . . . x . . .' },
+      { wave: 'snare', vol: 0.08, notes: '. . x . . . x .' },
+    ],
+  },
+  // The landfill: slow, heavy and sour, with a truck backing up somewhere. C# phrygian.
+  dump: {
+    bpm: 92,
+    voices: [
+      { wave: 'triangle', vol: 0.26, notes: 'C#2 . . C#2 . . C#3 . C#2 . . C#2 . D2 D#2 . C#2 . . C#2 . . C#3 . A1 . . A1 . B1 . . C#2 . . C#2 . . C#3 . C#2 . . C#2 . D2 D#2 . F#1 . . F#1 . G#1 . . G1 . G1 . F#1 . E1 .' },
+      { wave: 'square', vol: 0.05, notes: '. . . . E4 - F4 - E4 - . . C#4 - . . . . . . E4 - F4 - G#4 - F4 - E4 - . . . . . . D4 - E4 - F#4 - E4 - D4 - C#4 - . . . . B3 - C#4 - D4 - C4 - B3 - . .' },
+      { wave: 'square', vol: 0.018, notes: 'A5 . . . A5 . . . . . . . . . . .' },
+      { wave: 'kick', vol: 0.45, notes: 'x . . x . . x . x . . . . . x .' },
+      { wave: 'snare', vol: 0.14, notes: '. . . . x . . . . . . . x . . x' },
+      { wave: 'hat', vol: 0.025, notes: '. . x . . . x . . . x . . x . .' },
+    ],
+  },
   trainer: {
     bpm: 172,
     voices: [

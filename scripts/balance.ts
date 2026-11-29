@@ -18,7 +18,7 @@
 import { Battle, type Action } from '../src/game/battle';
 import { addExp, canEvolve, evolve, healFully, learnMove, makeDrifter, maxHp, type Drifter } from '../src/game/creature';
 import { item, type ItemId } from '../src/data/items';
-import { MAPS, encountersFor, rival2Team, type Encounters, type TrainerDef } from '../src/data/maps';
+import { MAPS, encountersFor, rival2Team, rival3Team, type Encounters, type TrainerDef } from '../src/data/maps';
 import { move, type MoveId } from '../src/data/moves';
 import { species, STARTERS, type SpeciesId } from '../src/data/species';
 import { effectiveness, type TypeId } from '../src/data/types';
@@ -106,6 +106,8 @@ function story(starter: SpeciesId): Step[] {
     { kind: 'shop' },
     { kind: 'wild', enc: yard, mult: 0.5 },
     { kind: 'catch', enc: yard },
+    { kind: 'fight', label: 'rival 3', team: rival3Team(EVOLVED[rp]), reward: 900 },
+    { kind: 'heal' },
     T('railyard', 'tr_goon', 'Vern'),
     T('railyard', 'tr_rae', 'Rae'),
     { kind: 'wild', enc: yard, mult: 0.5 },

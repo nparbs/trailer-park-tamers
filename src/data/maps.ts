@@ -883,7 +883,7 @@ export const MAPS: Record<string, MapDef> = {
     id: 'railyard',
     name: 'THE RAIL YARD',
     indoor: false,
-    music: ['camp', 'route2'],
+    music: ['freight'],
     bg: 'park',
     rows: [
       'TTTTTTTTTTTTTTTTTTTTTTTT::::TTTT',
@@ -933,9 +933,10 @@ export const MAPS: Record<string, MapDef> = {
         id: 'tr_slim', x: 21, y: 17, look: 'hobo2', dir: 'down',
         trainer: { cls: 'HOBO', name: 'SLIM', team: [['STU', 17], ['HAL', 16], ['MO', 17]], sight: 3, intro: ["You eat yet? No? Good. Fight on an empty stomach, it's tradition."], lose: 'Hah! Stu, ladle this kid a bowl.', after: 'Every hobo puts something in the pot. I put in a shoe once. It was a good shoe.', reward: 460 },
       },
+      { id: 'rival3', x: 24, y: 9, look: 'rival', dir: 'left', script: 'rival3', when: (f) => !!f.badge2 && !f.rival3 },
       { id: 'stewcook', x: 11, y: 17, look: 'hobo2', dir: 'right', script: 'stew' },
       { id: 'ry_hobo', x: 26, y: 13, look: 'hobo', dir: 'left', wander: true, talk: ["Duke's boys been pullin' spikes out of the track. One of these days a train's gonna come through and keep goin' sideways."] },
-      { id: 'ry_dumpster', x: 25, y: 20, look: 'bum', dir: 'right', talk: ["Somebody rolled that dumpster in front of the old nook back there. I'd move it, but I got a bad back. And a bad attitude."] },
+      { id: 'ry_dumpster', x: 25, y: 19, look: 'bum', dir: 'down', talk: ["Somebody rolled that dumpster in front of the old nook back there. I'd move it, but I got a bad back. And a bad attitude."] },
       { id: 'it_ry_tape', x: 30, y: 1, look: 'item', item: 'TAPE' },
       { id: 'it_ry_energy', x: 6, y: 22, look: 'item', item: 'ENERGY' },
       { id: 'it_ry_van', x: 29, y: 21, look: 'item', item: 'VAN' },
@@ -972,6 +973,7 @@ export const MAPS: Record<string, MapDef> = {
         ['KENNY', 16, 18, 6],
       ],
     },
+    triggers: [{ x: 12, y: 8, h: 3, script: 'rival3', when: (f) => !!f.badge2 && !f.rival3 }],
     respawn: { map: 'railyard', x: 12, y: 16 },
   },
 
@@ -1007,7 +1009,7 @@ export const MAPS: Record<string, MapDef> = {
     id: 'landfill',
     name: 'COUNTY LANDFILL',
     indoor: false,
-    music: ['bottoms', 'corner'],
+    music: ['dump'],
     bg: 'street',
     rows: [
       '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
@@ -1157,4 +1159,9 @@ export function getMap(id: string): MapDef {
 /** Your cousin's crew under the overpass: two new guys and his starter, evolved. */
 export function rival2Team(evolvedStarter: SpeciesId): [SpeciesId, number][] {
   return [['DAVE', 11], ['KENNY', 11], [evolvedStarter, 14]];
+}
+
+/** Your cousin in the rail yard: a freight hopper, a tagger and his starter, evolved. */
+export function rival3Team(evolvedStarter: SpeciesId): [SpeciesId, number][] {
+  return [['HAL', 17], ['TIA', 17], [evolvedStarter, 20]];
 }
