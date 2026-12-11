@@ -121,11 +121,11 @@ In progress. First slice (built, not yet play-tested or shipped): the bridge eas
 - [x] Rival fight #3 in the rail yard after Sal, and a hand-truck dumpster nook in Grimsby (south edge, past the dumpster lot)
 - [x] Rail yard and freight trains (riding boxcars as fast travel)
 - [x] The landfill (big encounter area, a Scrap-type boss)
-- [ ] Motel strip and truck stop
+- [x] Motel strip and truck stop (v0.8 branch `v0.8-highway`): HIGHWAY 9 north of the landfill opens after Duke (his dozer crew blocks it before), THE MOTEL STRIP with the SLEEP-EZ office (heal + respawn), BIG RIG PLAZA (shop + the back-room card game) and a fenced pool deck
 - [ ] Downtown and the projects
-- [ ] Bosses 3 to 8, each with a type theme and a short story beat
-- [ ] Field moves that open paths: shove a dumpster, climb a fence, talk past a bouncer
-- [ ] About 80 drifters total
+- [ ] Bosses 3 to 8, each with a type theme and a short story beat (3 DUKE and 4 ACE done: ACE the card shark, SLICK, badge LOADED DICE, gives the FAKE ID)
+- [ ] Field moves that open paths: shove a dumpster (HAND TRUCK, done), talk past a bouncer (FAKE ID, done: the motel pool's bouncer), climb a fence
+- [x] About 80 drifters total (81 after v0.8: Gearjammer Gus / Big Rig Gus, Thumbs Tommy, Shuffle Shirley / High Roller Shirley, Fireworks Freddy, Billboard Barry, Night Clerk Nora, Roadkill Ron, Wide-Awake Wanda, Ice Bucket Ike)
 
 ## v0.8: Endgame
 

@@ -1014,7 +1014,7 @@ export const MAPS: Record<string, MapDef> = {
     music: ['dump'],
     bg: 'street',
     rows: [
-      '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
+      '^^^^^^^^^^^^^^^^^^^^^^^^^;;^^^^^',
       '^;###########;;;;;;;;;;;;;;;;;;^',
       '^;#:AAAAAAA:#;9^9999999;;;;;999^',
       '^;#:AAAAAAA*#;999999999;;;;;999^',
@@ -1044,6 +1044,7 @@ export const MAPS: Record<string, MapDef> = {
     warps: [
       { x: 24, y: 25, w: 4, to: 'railyard', tx: 24, ty: 1 },
       { x: 7, y: 5, to: 'salvage', tx: 5, ty: 11, face: 'up' },
+      { x: 25, y: 0, w: 2, to: 'highway', tx: 13, ty: 32 },
     ],
     npcs: [
       { id: 'lf_greeter', x: 23, y: 22, look: 'hick', dir: 'right', talk: ['Welcome to the COUNTY LANDFILL. Everything you ever threw away is here. Including, in a way, my marriage.', "The big shed is DUKE'S SALVAGE. He's the JUNK KING. Says so on his hat."] },
@@ -1060,6 +1061,8 @@ export const MAPS: Record<string, MapDef> = {
         id: 'tr_tucker', x: 26, y: 6, look: 'goon', dir: 'left',
         trainer: { cls: "DUKE'S CREW", name: 'TUCKER', team: [['MARTY', 19], ['MIKE', 19], ['STAN', 18]], sight: 3, intro: ['Hey! Dump hours are over! Dump hours are always over!'], lose: "Fine. Go see Duke. He's gonna crush you into a little cube.", after: "Duke built that office out of the old bridge. And the old school. And the old church. He's real into old things.", reward: 540 },
       },
+      { id: 'dz_a', x: 25, y: 1, look: 'goon', dir: 'up', script: 'dozer', when: (f) => !f.badge3 },
+      { id: 'dz_b', x: 26, y: 1, look: 'goon', dir: 'up', script: 'dozer', when: (f) => !f.badge3 },
       { id: 'it_lf_defib', x: 1, y: 1, look: 'item', item: 'DEFIB' },
       { id: 'it_lf_tape', x: 13, y: 22, look: 'item', item: 'TAPE' },
       { id: 'it_lf_shiv', x: 30, y: 23, look: 'item', item: 'SHIV' },
@@ -1141,6 +1144,316 @@ export const MAPS: Record<string, MapDef> = {
     signs: [
       { x: 0, y: 1, text: 'A pile of stop signs, still on their poles. They have been stopped.' },
       { x: 10, y: 1, text: 'A crown made out of a hubcap and a lot of hot glue.' },
+    ],
+  },
+
+  highway: {
+    id: 'highway',
+    name: 'HIGHWAY 9',
+    indoor: false,
+    music: ['highway'],
+    bg: 'park',
+    rows: [
+      'TTTTTTTTTTT==|===TTTTTTTTTTTTT', // 0
+      'T.......,77==|===77,.........T', // 1
+      'T.bb...""77==|===77.....bb...T', // 2
+      'T.b...,""77==|===77.......b.,T', // 3
+      'T......""77==|===77..........T', // 4
+      'T,....b""77==|===77....,.....T', // 5
+      'T.b..,.""77==|===77.%.b....,.T', // 6
+      'T......""77==|===77..,.......T', // 7
+      'T......""77==|===77........b.T', // 8
+      'T..,.....77==|===77......,...T', // 9
+      'T...,....77==|===77"".....,..T', // 10
+      'T..4444..77==|===77"".mm.....T', // 11
+      'T.......,77==|===77"".......bT', // 12
+      'T.,..b...77==|===77""...,...bT', // 13
+      'Tbb...S..77==|===77"".......,T', // 14
+      'T.b......77==|===77""........T', // 15
+      'T,.......77==|===77""..,..b..T', // 16
+      'TTTTTT...77==|===77""...b..,.T', // 17
+      'TT...0...77==|===77..,.......T', // 18
+      'TTTTTT.""77==|=XX77..........T', // 19
+      'T..,...""77==|==*77.....4444.T', // 20
+      'T...,..""77==|===77.......,..T', // 21
+      'T.b...b""77==|===77...#####..T', // 22
+      'T..b...""77==|===77,..#...#..T', // 23
+      'Tb,....""77==|===77...#.,.#.bT', // 24
+      'T..QQQQQ.77==|===77...#...#.bT', // 25
+      'T..yYYYy.77==|===77"".##5##..T', // 26
+      'T,:::::::77==|===77""..,.....T', // 27
+      'T.:::::::::==|===77""......,.T', // 28
+      'T.%::::::77==|===77D",.....b.T', // 29
+      'T.:::::::77==|===77"".......bT', // 30
+      'T..,...""77==|===77""....,...T', // 31
+      'T..b,b.""77==|===77..bb...,..T', // 32
+      'TTTTTTTTTTT==|===TTTTTTTTTTTTT', // 33
+    ],
+    warps: [
+      { x: 13, y: 33, w: 2, to: 'landfill', tx: 25, ty: 1 },
+      { x: 13, y: 0, w: 2, to: 'strip', tx: 13, ty: 24 },
+    ],
+    npcs: [
+      {
+        id: 'tr_skip', x: 18, y: 23, look: 'hitcher', dir: 'left',
+        trainer: { cls: 'HITCHHIKER', name: 'SKIP', team: [['THUMBS', 21], ['RON', 22]], sight: 3, intro: ["Hey. Hey! You going north? ...Are you going anywhere? I'm going anywhere.", "I'll ride in your trunk. ...You don't have a trunk. I'll ride in your crew. Fight me for the seat."], lose: "Wow. No ride AND no win. This is the worst Tuesday.", after: "My sign says ANYWHERE. I've been to Exit 9 eleven times. They have a bench there. It's a good bench.", reward: 600 },
+      },
+      {
+        id: 'tr_elmo', x: 8, y: 14, look: 'preacher', dir: 'right',
+        trainer: { cls: 'PREACHER', name: 'BRO. ELMO', team: [['HAZEL', 22], ['MARTY', 22]], sight: 3, intro: ['The END is near! About four miles! There is a sign!', "Sinner! ...Sorry, that's just how I say hello. Hello. Sinner."], lose: 'I have been humbled. By a kid. In a hat.', after: 'The Lord works in mysterious ways. Mostly through billboards. Do not tell Barry I said that.', reward: 620 },
+      },
+      {
+        id: 'tr_boom', x: 5, y: 27, look: 'hick', dir: 'down',
+        trainer: { cls: 'FIREWORKS GUY', name: 'BOOM-BOOM', team: [['FREDDY', 22], ['MIKE', 22], ['FREDDY', 23]], sight: 3, intro: ["Don't light anything near the stand. ...Okay, don't light anything near the OTHER stand. This stand has a policy.", 'Wanna see a dud? WATCH THIS ONE. This one is a dud.'], lose: 'That one was NOT a dud.', after: 'Eyebrows grow back. Mostly. I draw them on now. Looks great, right? Tell me it looks great.', reward: 660 },
+      },
+      {
+        id: 'tr_greg', x: 21, y: 15, look: 'tourist', dir: 'left',
+        trainer: { cls: 'LOST TOURIST', name: 'GREG', team: [['GUS', 21], ['WANDA', 21]], sight: 3, intro: ["Excuse me! Is this the ocean? I've been driving nine hours and haven't seen the ocean.", "I've seen six dumps. Very scenic dumps. But no ocean."], lose: 'Well, I lost. Maybe this IS the ocean.', after: "My GPS keeps saying 'make a legal U-turn.' There is no legal U-turn. I checked. Twice. With a cop.", reward: 640 },
+      },
+      { id: 'hw_trucker', x: 17, y: 9, look: 'trucker2', dir: 'right', talk: ["HIGHWAY 9. Nine exits. None of 'em lead out. Don't ask me how I know.", "There's a motel up north. Forty a night. I sleep in the truck and spend the forty on jerky."] },
+      { id: 'hw_bum', x: 10, y: 31, look: 'bum', dir: 'up', wander: true, talk: ["The ditches along this road grow all kinds of people. Don't cut through the weeds unless you're ready."] },
+      { id: 'it_hw_nook1', x: 2, y: 18, look: 'item', item: 'CASSEROLE' },
+      { id: 'it_hw_nook2', x: 3, y: 18, look: 'item', item: 'SHIV' },
+      { id: 'it_hw_fence1', x: 23, y: 23, look: 'item', item: 'PILLS' },
+      { id: 'it_hw_fence2', x: 25, y: 23, look: 'item', item: 'FLASK' },
+      { id: 'it_hw_ledge1', x: 4, y: 9, look: 'item', item: 'ENERGY' },
+      { id: 'it_hw_ledge2', x: 25, y: 18, look: 'item', item: 'TAPE' },
+      { id: 'it_hw_road', x: 24, y: 5, look: 'item', item: 'BURRITO' },
+    ],
+    hidden: [
+      { x: 20, y: 6, item: 'ENERGY', n: 2 },
+      { x: 2, y: 29, item: 'FORTY', n: 2 },
+      { x: 19, y: 29, item: 'DEFIB' },
+    ],
+    signs: [
+      { x: 22, y: 11, text: "HURT? CALL BARRY!\n1-800-BIG-CHECK\nThe face on it is forty feet wide. It is smiling at your wallet." },
+      { x: 23, y: 11, text: "HURT? CALL BARRY!\n1-800-BIG-CHECK\nNo job too small. No fall too slippery." },
+      { x: 6, y: 14, text: 'REPENT! THE END IS NEAR (4 MILES)\nIn smaller letters: also, slow down. Also, tip your server.' },
+      { x: 16, y: 20, text: "A broken-down station wagon, hood up. A raccoon sits in the driver's seat with both paws on the wheel. It is not going anywhere. It is committed." },
+      { x: 15, y: 19, text: 'ROAD WORK AHEAD\nThere is no road work. There has never been road work. Someone just likes the sign.' },
+      { x: 4, y: 26, text: "FREDDY'S FIREWORKS\nBUY 2, GET 1 FREE. LOUD. LOUDER. WHY ARE YOU STILL STANDING THERE." },
+      { x: 5, y: 26, text: "FREDDY'S FIREWORKS\nNO REFUNDS IF THE STAND IS ON FIRE." },
+      { x: 6, y: 26, text: "FREDDY'S FIREWORKS\nHand-painted warning: 'THIS END UP.' Both ends say it." },
+    ],
+    enc: {
+      rate: 0.1,
+      table: [
+        ['GUS', 20, 22, 15],
+        ['THUMBS', 20, 22, 14],
+        ['RON', 20, 22, 14],
+        ['FREDDY', 21, 23, 10, 'day'],
+        ['WANDA', 21, 23, 10],
+        ['SUE', 20, 22, 8, 'day'],
+        ['MIKE', 20, 22, 12, 'night'],
+        ['HAZEL', 21, 22, 8],
+        ['MARTY', 21, 22, 6],
+        ['CARTKING', 22, 23, 3],
+      ],
+    },
+  },
+
+  strip: {
+    id: 'strip',
+    name: 'THE MOTEL STRIP',
+    indoor: false,
+    music: ['strip'],
+    bg: 'street',
+    rows: [
+      'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT', // 0
+      'Tbb$$$$$$$$$$$$$$..b###########T', // 1
+      'Tb,$$$$$$$$$$$$$$..b#_________#T', // 2
+      'T..@@@@@@)@@@@@@@,?.#_///////_#T', // 3
+      'T._______________L_.#_///////_#T', // 4
+      'T,=IIIIIIIIIIIIII==.#_///////_#T', // 5
+      'T.=================.#_///////_#T', // 6
+      'T.=================.#_________#T', // 7
+      'T.=================.#####_#####T', // 8
+      'T"""""""""=========_______.....T', // 9
+      'T"""""""""=========......."""".T', // 10
+      'T"""""""""=========.b.,...""""%T', // 11
+      'T"""""""""=========AAAAAAAAAAA,T', // 12
+      'T"""""""""=========BNBNBGBNBNB.T', // 13
+      'T"""""""""=========BNBNBEBNBNB.T', // 14
+      'T=============================lT', // 15
+      'T=IIIIIIII===========``===``===T', // 16
+      'T=========l====================T', // 17
+      'T===================<>=====<>==T', // 18
+      'T=IIIIIIII=====================T', // 19
+      'T======================<>======T', // 20
+      'T...,......CCCCCC.........,....T', // 21
+      'T.bb....b77==|===77...,...bb.b.T', // 22
+      'Tb....b.,77==|===77,..bb....b.,T', // 23
+      'T.,..b...77==|===77.....,......T', // 24
+      'TTTTTTTTTTT==|===TTTTTTTTTTTTTTT', // 25
+    ],
+    warps: [
+      { x: 13, y: 25, w: 2, to: 'highway', tx: 13, ty: 1 },
+      { x: 9, y: 3, to: 'motel', tx: 4, ty: 7, face: 'up' },
+      { x: 24, y: 14, to: 'truckstop', tx: 6, ty: 13, face: 'up' },
+    ],
+    npcs: [
+      { id: 'bouncer', x: 25, y: 8, look: 'bouncer', dir: 'down', script: 'bouncer', when: (f) => !f.bouncer_pool },
+      {
+        id: 'tr_roy', x: 25, y: 18, look: 'trucker', dir: 'left',
+        trainer: { cls: 'TRUCKER', name: 'ROY', team: [['GUS', 23], ['WANDA', 23]], sight: 3, intro: ['You walk like a man with no schedule. I respect that. Hate it, but respect it.', 'Three days on the road. My eyes are doing a thing. Fight me before I sit down.'], lose: 'Aw, hell. I was gonna win and then take a nap.', after: "There's a bunk at the plaza and a bed at the motel. I sleep in the truck. The truck has a better bed. It also has a better wife.", reward: 700 },
+      },
+      {
+        id: 'tr_trent', x: 21, y: 10, look: 'nightclerk', dir: 'left',
+        trainer: { cls: 'NIGHT CLERK', name: 'TRENT', team: [['NORA', 22], ['IKE', 22]], sight: 3, intro: ["I'm on break. This is my break. Nobody respects my break.", "Fine. FINE. I'll spend my break on you."], lose: 'And now my break is over. And I did not have a cigarette. I do not smoke. It was a metaphor.', after: "Sixteen hours of 'is there ice.' There is no ice. There has never been ice. Please stop asking.", reward: 720 },
+      },
+      {
+        id: 'tr_cubes', x: 17, y: 5, look: 'bum2', dir: 'down',
+        trainer: { cls: 'ICE MACHINE GUY', name: 'CUBES', team: [['IKE', 22], ['SHIRLEY', 22], ['IKE', 23]], sight: 3, intro: ["That's MY ice machine. I have a relationship with it.", 'It gives me ice. I give it respect. That is the deal.'], lose: 'The machine saw that. It will make me pay.', after: "I put a quarter in every morning. It doesn't give a cube. It gives me a look. I treasure the look.", reward: 740 },
+      },
+      { id: 'st_guest', x: 5, y: 7, look: 'hick', dir: 'right', wander: true, talk: ['I checked in for one night in 2019. Now I live here. They send up a mint every morning. I think it is a threat.'] },
+      { id: 'st_driver', x: 29, y: 17, look: 'trucker2', dir: 'left', talk: ["Best breakfast on the highway, at the plaza. Any hour. It's the same breakfast. Every hour.", "A fella in the back's been running the high-stakes game for years. They call him ACE. He doesn't blink. I think he can't."] },
+      { id: 'it_st_energy', x: 30, y: 10, look: 'item', item: 'ENERGY' },
+      { id: 'it_pool_1', x: 21, y: 2, look: 'item', item: 'PILLS' },
+      { id: 'it_pool_2', x: 29, y: 7, look: 'item', item: 'DEFIB' },
+    ],
+    hidden: [{ x: 30, y: 11, item: 'FORTY', n: 2 }],
+    signs: [
+      { x: 18, y: 3, text: 'SLEEP-EZ MOTEL\nVACANCY\nThe NO in VACANCY has been out since forever. Nobody has fixed it. Nobody is going to.' },
+      { x: 5, y: 3, text: "ROOM 4. A DO NOT DISTURB sign hangs on the knob. It's been there for years. It reads more like a threat than a request." },
+      { x: 12, y: 3, text: 'ROOM 9. The door has been kicked in and politely put back.' },
+      { x: 17, y: 4, text: 'ICE MACHINE\nIt clears its throat. Then nothing. Then, forty seconds later, one ice cube lands in the tray. It is warm.' },
+      { x: 24, y: 8, text: 'SLEEP-EZ POOL\nCLOSED FOR MAINTENANCE SINCE 2004. MEMBERS AND GUESTS ONLY.\nMEMBERS: NONE.' },
+      { x: 26, y: 8, text: 'NO LIFEGUARD ON DUTY. NO WATER, EITHER. NO DIVING. (NO NO.)' },
+      { x: 25, y: 1, text: 'A faded sign: POOL HOURS 9 TO 9. The second 9 has been painted over with the word LATER.' },
+      { x: 24, y: 13, text: 'BIG RIG PLAZA\nSHOWERS - FUEL - BREAKFAST ANY HOUR\nThe breakfast is the same at every hour. They are very proud of this.' },
+      { x: 21, y: 16, text: 'DIESEL $6.40 a gallon. A handwritten note: IT IS WORTH IT.' },
+      { x: 22, y: 16, text: 'DIESEL $6.40 a gallon. A handwritten note: IT IS WORTH IT.' },
+      { x: 26, y: 16, text: 'DIESEL $6.40 a gallon. This pump takes cash, cards and eye contact.' },
+      { x: 27, y: 16, text: 'OUT OF ORDER. The pump has a smiley face drawn on it. It does not look like it is doing great.' },
+      { x: 20, y: 18, text: 'A parked semi. The side reads WE MOVE YOUR STUFF. The stuff has been in there since spring.' },
+      { x: 21, y: 18, text: 'A parked semi. The back doors are zip-tied together. Something inside is humming a tune.' },
+      { x: 27, y: 18, text: 'A parked semi with mud flaps shaped like cactuses. The left cactus is waving. The right cactus has given up.' },
+      { x: 28, y: 18, text: 'A parked semi. The bumper sticker reads MY OTHER CAR IS ALSO A TRUCK.' },
+      { x: 23, y: 20, text: 'A parked semi. The cab is dark. Somebody inside is snoring in the key of B-flat.' },
+      { x: 24, y: 20, text: 'A parked semi. The back doors have a lock the size of a ham.' },
+    ],
+    enc: {
+      rate: 0.1,
+      table: [
+        ['IKE', 22, 24, 14],
+        ['SHIRLEY', 22, 24, 12],
+        ['BARRY', 23, 25, 10],
+        ['NORA', 23, 25, 10, 'night'],
+        ['GUS', 22, 24, 12],
+        ['WANDA', 22, 24, 10],
+        ['LINDA', 22, 24, 6, 'day'],
+        ['LENNY', 22, 24, 6, 'night'],
+      ],
+    },
+    enc2: {
+      area: [21, 2, 29, 7],
+      enc: {
+        rate: 0.14,
+        table: [
+          ['SHIRLEY', 24, 26, 15],
+          ['BARRY', 24, 26, 14],
+          ['IKE', 24, 26, 14],
+          ['NORA', 24, 26, 8, 'night'],
+          ['LINDA', 24, 26, 6, 'day'],
+          ['BOB', 25, 26, 3],
+          ['CARTKING', 25, 26, 3],
+        ],
+      },
+    },
+  },
+
+  motel: {
+    id: 'motel',
+    name: 'SLEEP-EZ OFFICE',
+    indoor: true,
+    music: 'inside',
+    bg: 'indoor',
+    rows: [
+      '#w##w##w#',
+      'p-------I',
+      '--zz$zz--',
+      '---------',
+      'cc-----C-',
+      '---------',
+      '-r-------',
+      '----M----',
+    ],
+    warps: [{ x: 4, y: 7, to: 'strip', tx: 9, ty: 4, face: 'down' }],
+    npcs: [
+      { id: 'motel_clerk', x: 4, y: 1, look: 'nightclerk', dir: 'down', script: 'motel_desk' },
+      { id: 'motel_guest', x: 7, y: 5, look: 'bum', dir: 'left', talk: ['I came for one night. In 2019. They keep saying "checkout was at eleven." Eleven what? Nobody says.'] },
+    ],
+    signs: [
+      { x: 2, y: 2, text: 'RATES\nNight: $40. Week: $200.\nForever: ask the guy by the ice machine.' },
+      { x: 6, y: 2, text: 'NO REFUNDS. NO EXCEPTIONS. NO.' },
+      { x: 8, y: 1, text: 'ICE MACHINE: OUT OF ICE. Also out of order. Also out of patience.' },
+      { x: 0, y: 4, text: 'A couch with a stain shaped like Ohio. Nobody sits on Ohio.' },
+      { x: 1, y: 4, text: 'A couch with a pamphlet on it: TEN THINGS TO DO IN THE COUNTY. It is a single blank page.' },
+    ],
+    respawn: { map: 'motel', x: 4, y: 3 },
+  },
+
+  truckstop: {
+    id: 'truckstop',
+    name: 'BIG RIG PLAZA',
+    indoor: true,
+    music: 'shop',
+    bg: 'indoor',
+    rows: [
+      '#w###w###w###',
+      'L-----------p',
+      '-----m-m-----',
+      '-------------',
+      '--C-------C--',
+      '-------------',
+      '-------------',
+      'mmmmm---mmmmm',
+      '.............',
+      'U...........U',
+      'zz$zz........',
+      '.............',
+      'I.I.....U.U.I',
+      '......M......',
+    ],
+    warps: [{ x: 6, y: 13, to: 'strip', tx: 24, ty: 15, face: 'down' }],
+    npcs: [
+      { id: 'ts_clerk', x: 2, y: 9, look: 'clerk2', dir: 'down', script: 'truckstop_shop' },
+      { id: 'ts_trucker', x: 10, y: 10, look: 'trucker', dir: 'left', wander: true, talk: ["Showers are four dollars. The water is hot for about eleven seconds. Plan your lather."] },
+      {
+        id: 'tr_lucky', x: 2, y: 6, look: 'dealer', dir: 'right',
+        trainer: { cls: 'DEALER', name: 'LUCKY', team: [['SHIRLEY', 24], ['BARRY', 24]], sight: 3, intro: ['Shuffle up and deal. The house rules are: I win.', "There's no second rule. I just keep saying the first one."], lose: "That's... that's not in the deck.", after: 'I dealt you a fair hand. Then I dealt me a better one. It did not matter. Huh. Weird.', reward: 880 },
+      },
+      {
+        id: 'tr_leroy', x: 10, y: 6, look: 'trucker2', dir: 'left',
+        trainer: { cls: 'TRUCKER', name: 'LEROY', team: [['GUS', 25], ['WANDA', 24]], sight: 3, intro: ['I lost my rig in a bet. A six-wheeler. Last hand, I had a full house. He had a better full house.', "Then I put up my truck. That's what a fella does. That's what a fella DOES."], lose: 'Now I lost my crew too. Do you want a truck? I have a coupon.', after: "I walk to work now. It's eleven miles. I don't have a job. I just like the walk.", reward: 900 },
+      },
+      {
+        id: 'tr_pit', x: 6, y: 4, look: 'super', dir: 'down',
+        trainer: { cls: 'PIT BOSS', name: 'MURRAY', team: [['BARRY', 24], ['SHIRLEY', 24]], sight: 3, intro: ['Nobody gets to the back without a word with me.', "That's my word. Here's another one: out."], lose: 'Fine, you can go on back. I will be telling the owner. Who is also me.', after: 'I watch the room. The room watches me. We have an understanding. It is a bad understanding.', reward: 920 },
+      },
+      {
+        id: 'ace', x: 6, y: 2, look: 'ace', dir: 'down',
+        trainer: {
+          cls: 'CARD SHARK', name: 'ACE', boss: true, team: [['MARV', 27], ['CARL', 28], ['SHIRLEY', 28], ['ROLLER', 30]], sight: 0,
+          intro: ['Well, well. Another kid with a bankroll and a bad idea. Sit. Everybody sits.', 'I run this room. Every hand, every chip, every shuffle. The house always wins, and in here, I AM the house.', "Let's play. ...Oh, you brought your own crew? Cute. I brought a whole deck."],
+          lose: '...A straight flush of bad luck. I did NOT see that card coming.',
+          after: 'You got the LOADED DICE. Fair and square. Mostly square.',
+          reward: 3800,
+        },
+      },
+    ],
+    signs: [
+      { x: 0, y: 1, text: 'A TV bolted to the wall. It only plays a card game from a long time ago. The same hand has been playing since 1996.' },
+      { x: 1, y: 7, text: 'A card table. The felt has a burn mark shaped like a hand. Not a hand of cards. A hand.' },
+      { x: 3, y: 7, text: 'A card table with one shoe on it. Nobody claims the shoe.' },
+      { x: 9, y: 7, text: 'A card table. The chips are stacked in a pyramid. A small flag on top reads KING OF THE HILL.' },
+      { x: 11, y: 7, text: 'A card table with a note: THE HOUSE WINS. THE NOTE WINS. THE TABLE LOSES.' },
+      { x: 0, y: 12, text: 'COOLER. Cold drinks, live bait, and one birthday cake. The cake says CONGRATS ERNIE.' },
+      { x: 2, y: 12, text: 'COOLER. Eggs, bait, and a tray of something called "road pie".' },
+      { x: 12, y: 12, text: 'COOLER. Energy drinks, hot dogs, and a single banana. It is the best banana you will ever see.' },
+      { x: 8, y: 12, text: 'JERKY. In seven flavors, all of them jerky.' },
+      { x: 10, y: 12, text: 'JERKY. A hand-lettered sign: ASK ABOUT THE MYSTERY JERKY. THE MYSTERY IS THE POINT.' },
+      { x: 0, y: 9, text: 'A rack of road maps. They all show the same highway, folded into smaller and smaller highways.' },
     ],
   },
 };

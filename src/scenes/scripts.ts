@@ -526,7 +526,92 @@ export const SCRIPTS: Record<string, Script> = {
     await ui.say(`${G.name} got the HAND TRUCK!`);
     await ui.talk(
       "DUKE: Face a dumpster on wheels and press A. There's a couple in the rail yard and out here. Maybe more in town.",
-      "DUKE: As for the road north... it's under about forty feet of my garbage. Give me a while. I'm a busy man.",
+      "DUKE: As for the road north... my boys just dozed it open. Forty feet of garbage, gone. Pushed it into the creek. HIGHWAY 9. Don't stand in the middle.",
+      "DUKE: Cars don't brake out there. They don't even slow down. Mostly because there's nobody driving.",
+    );
+  },
+
+  async dozer(ow, n) {
+    const ui = ow.ui;
+    if (n?.def?.id === 'dz_b') {
+      await ui.talk(
+        'DOZER GUY: We are moving the pile. One bucket at a time. Teaspoon, really. The dozer is out of gas.',
+        "Beat Duke and he'll order us to push. Until then I'm on break. It's a long break. It has a pension.",
+      );
+      return;
+    }
+    await ui.talk(
+      "DOZER GUY: Road's closed. It's under about forty feet of Duke's garbage.",
+      "That's not a road, that's a landfill with ambition. Come back when the Junk King says so.",
+    );
+  },
+
+  async motel_desk(ow) {
+    const ui = ow.ui;
+    await ui.say("NIGHT CLERK: SLEEP-EZ. Forty a night, two hundred a week. A few guests are on the forever plan. We don't talk about the forever plan.");
+    const yes = await ui.ask('Rest up your crew?');
+    if (yes !== 0) return void (await ui.say('NIGHT CLERK: Checkout is whenever. No refunds. No exceptions. No.'));
+    ui.close();
+    await healAnim(ow);
+    G.respawn = { map: 'motel', x: 4, y: 3 };
+    await ui.say("NIGHT CLERK: There. Your crew's rested. Mint's on the pillow. Do not eat the mint. The mint is watching.");
+  },
+
+  async truckstop_shop(ow) {
+    const ui = ow.ui;
+    await ui.say('CLERK: BIG RIG PLAZA. Fuel, showers, breakfast. Breakfast is the same at every hour. What do you need?');
+    const c = await ui.ask('Buy something?', ['BUY', 'NAH']);
+    if (c !== 0) return void (await ui.say('CLERK: Drive safe. Or whatever you do.'));
+    ui.close();
+    await shop(ow, ui, ['TAPE', 'VAN', 'BURRITO', 'ENERGY', 'CASSEROLE', 'SALTS', 'PILLS', 'DEFIB', 'FLASK', 'SCRATCHER', 'SHIV'], 'BIG RIG PLAZA');
+    await ui.say('CLERK: Come again. We are open all night. We are always open. We have never closed. Please help.');
+  },
+
+  async bouncer(ow, n) {
+    const ui = ow.ui;
+    const b = n ?? ow.npc('bouncer');
+    if (!G.bag.FAKEID) {
+      await ui.talk(
+        "BOUNCER: Pool's closed. Members and guests only.",
+        "You a member? You a guest? You got ID? A library card? A coupon with a face on it?",
+        "Come back when you're somebody. Or when you can fake being somebody. I'm not picky about the second one.",
+      );
+      return;
+    }
+    await ui.talk(
+      'BOUNCER: ID.',
+      "'GERALD. Age thirty-four. Height, six-foot-two.' ...You're not six-foot-two.",
+      "'Organ donor.' ...Respect. 'Likes: long walks, short games.' ...Okay, that one is real.",
+      'BOUNCER: Gerald. Welcome to the pool. Mind the drain. The drain minds you back.',
+    );
+    ui.close();
+    if (b) {
+      for (const d of ['up', 'down', 'left', 'right'] as const) {
+        const [dx, dy] = d === 'right' ? [1, 0] : d === 'left' ? [-1, 0] : d === 'down' ? [0, 1] : [0, -1];
+        if (!ow.blocked(b.x + dx, b.y + dy, b)) {
+          await ow.walk(b, d, 1, 200);
+          break;
+        }
+      }
+      ow.removeNpc('bouncer');
+    }
+    G.flags.bouncer_pool = true;
+  },
+
+  async after_ace(ow) {
+    const ui = ow.ui;
+    if (G.badges.includes('LOADED DICE')) return;
+    G.badges.push('LOADED DICE');
+    G.flags.badge4 = true;
+    await ui.say("ACE: ...Fine. The LOADED DICE. Weighted so they never roll a lie. They roll sevens. Always sevens.");
+    sfx('caught');
+    await ui.say(`${G.name} got the LOADED DICE!`);
+    sfx('levelup');
+    addItem('FAKEID');
+    await ui.say(`${G.name} got the FAKE ID!`);
+    await ui.talk(
+      "ACE: That's my handiwork. Says you're thirty-four and your name is Gerald. Don't ask who Gerald is. Gerald owes me.",
+      'ACE: Show it to any bouncer and he will step aside. Start with the one at the motel pool, out on the strip. Rare drifters in there, the kind who never come out. Because of the bouncer.',
     );
     await ui.say("That's as far as the map goes for now. Keep training. The rest of the county opens in a future update.");
   },

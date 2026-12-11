@@ -55,6 +55,9 @@ function story(starter: SpeciesId): Step[] {
   const lot2 = MAPS.bottoms.enc2!.enc;
   const yard = MAPS.railyard.enc!;
   const fill = MAPS.landfill.enc!;
+  const hwy = MAPS.highway.enc!;
+  const strip = MAPS.strip.enc!;
+  const pool = MAPS.strip.enc2!.enc;
   return [
     { kind: 'fight', label: 'rival 1', team: [[rp, 5]], reward: 50 },
     { kind: 'heal' },
@@ -130,6 +133,30 @@ function story(starter: SpeciesId): Step[] {
     { kind: 'heal' },
     T('salvage', 'duke', 'DUKE'),
     { kind: 'mark', label: 'after Duke' },
+    { kind: 'heal' },
+    { kind: 'shop' },
+    { kind: 'wild', enc: hwy, mult: 0.5 },
+    { kind: 'catch', enc: hwy },
+    T('highway', 'tr_skip', 'Skip'),
+    T('highway', 'tr_elmo', 'Bro. Elmo'),
+    { kind: 'wild', enc: hwy, mult: 0.5 },
+    T('highway', 'tr_boom', 'Boom-Boom'),
+    T('highway', 'tr_greg', 'Greg'),
+    { kind: 'heal' },
+    { kind: 'shop' },
+    { kind: 'wild', enc: strip, mult: 0.5 },
+    { kind: 'catch', enc: strip },
+    T('strip', 'tr_roy', 'Roy'),
+    T('strip', 'tr_trent', 'Trent'),
+    T('strip', 'tr_cubes', 'Cubes'),
+    { kind: 'wild', enc: pool, mult: 0.25 },
+    { kind: 'heal' },
+    T('truckstop', 'tr_lucky', 'Lucky'),
+    T('truckstop', 'tr_leroy', 'Leroy'),
+    T('truckstop', 'tr_pit', 'Murray'),
+    { kind: 'heal' },
+    T('truckstop', 'ace', 'ACE'),
+    { kind: 'mark', label: 'after Ace' },
   ];
 }
 
@@ -268,7 +295,7 @@ function run(starter: SpeciesId, wildPerArea: number): Result {
         money -= Math.floor(money / 2);
         healAll();
         wild(MAPS.route1.enc!, 0);
-        const area = st.team[0][1] >= 15 ? MAPS.railyard.enc! : st.team[0][1] >= 10 ? MAPS.bottoms.enc! : st.team[0][1] >= 6 ? MAPS.town.enc! : MAPS.route1.enc!;
+        const area = st.team[0][1] >= 21 ? MAPS.highway.enc! : st.team[0][1] >= 15 ? MAPS.railyard.enc! : st.team[0][1] >= 10 ? MAPS.bottoms.enc! : st.team[0][1] >= 6 ? MAPS.town.enc! : MAPS.route1.enc!;
         wild(area, 4);
         healAll();
         if (tries > 20) break;
