@@ -27,6 +27,7 @@ export const ITEMS = {
   SKATEBOARD: { name: 'Skateboard', kind: 'key', price: 1000, desc: 'Use it, or press SELECT/Shift, to skate around twice as fast.' },
   BOLT: { name: 'Bolt Cutters', kind: 'key', price: 0, desc: "Uncle Dale's. Face a zip-tied weak spot in a fence and press A to cut through." },
   HANDTRUCK: { name: 'Hand Truck', kind: 'key', price: 0, desc: "Duke's. Face a dumpster on wheels and press A to roll it out of the way." },
+  FAKEID: { name: 'Fake ID', kind: 'key', price: 0, desc: "Ace's handiwork. Says you're 34 and your name is Gerald. Show it to a bouncer." },
   // Held items: give one to a crew member and it works on its own in fights.
   SCRATCHER: { name: 'Lucky Scratcher', kind: 'held', price: 1200, desc: 'Held: doubles the odds of a critical hit. Not a winner yet, but due.' },
   FLASK: { name: 'Hip Flask', kind: 'held', price: 800, desc: 'Held: under half HP, they take a pull and heal a quarter. One use.' },

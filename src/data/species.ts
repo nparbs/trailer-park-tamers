@@ -480,6 +480,75 @@ export const SPECIES = {
     look: { skin: SKIN.ruddy, hair: 0xe8c040, hairStyle: 'helmet', beard: 'full', top: 0xe8a020, topStyle: 'vest', pants: 0x3c4c6c, prop: 'tire', big: true },
     dex: 'Used to drive the dozer at the dump. Got fired. Kept the dozer. Nobody has been brave enough to ask for it back.',
   },
+  // ---------- highway 9 and the motel strip ----------
+  GUS: {
+    name: 'Gearjammer Gus', types: ['TOUGH'], base: { hp: 70, atk: 65, def: 65, spd: 35 }, catchRate: 130, baseExp: 80,
+    learnset: [[1, 'HEADBUTT'], [1, 'AIR_HORN'], [17, 'TOUGH_IT_OUT'], [20, 'DIESEL_FUMES'], [24, 'BILLY_CLUB'], [28, 'HAYMAKER']],
+    evolves: { level: 30, into: 'BIGRIG' },
+    look: { skin: SKIN.ruddy, hair: 0x6c5030, hairStyle: 'cap', beard: 'stubble', top: 0x9c3c3c, topStyle: 'vest', pants: 0x3c4c6c, prop: 'box', big: true },
+    dex: 'Has driven nonstop since 1994. Eats, sleeps and argues with the radio at sixty-five miles an hour.',
+  },
+  BIGRIG: {
+    name: 'Big Rig Gus', types: ['TOUGH', 'SCRAP'], base: { hp: 95, atk: 90, def: 85, spd: 45 }, catchRate: 45, baseExp: 168,
+    learnset: [[1, 'HEADBUTT'], [1, 'AIR_HORN'], [1, 'DIESEL_FUMES'], [20, 'RAIL_SPIKE'], [30, 'JACKKNIFE'], [36, 'COMPACTOR']],
+    look: { skin: SKIN.ruddy, hair: 0x6c5030, hairStyle: 'cap', beard: 'full', top: 0xb04040, topStyle: 'vest', pants: 0x2c3c5c, prop: 'tire', big: true },
+    dex: 'Fused with the truck over the years. Nobody can find where the driver ends. The horn is also his voice.',
+  },
+  THUMBS: {
+    name: 'Thumbs Tommy', types: ['STREET', 'FERAL'], base: { hp: 55, atk: 60, def: 45, spd: 75 }, catchRate: 140, baseExp: 72,
+    learnset: [[1, 'SHOVE'], [1, 'HITCH_A_RIDE'], [16, 'BITE'], [20, 'SIGN_SLAP'], [24, 'ROADKILL'], [28, 'CURB_STOMP']],
+    look: { skin: SKIN.tan, hair: 0x7c5c3c, hairStyle: 'long', beard: 'stubble', top: 0x5c8c6c, topStyle: 'hoodie', pants: 0x5c5040, prop: 'sign' },
+    dex: 'His sign says ANYWHERE. He has been to Exit 9 eleven times. Each ride swears he was quiet.',
+  },
+  SHIRLEY: {
+    name: 'Shuffle Shirley', types: ['SLICK'], base: { hp: 55, atk: 60, def: 50, spd: 70 }, catchRate: 100, baseExp: 76,
+    learnset: [[1, 'PICKPOCKET'], [1, 'FAST_TALK'], [18, 'CARD_TRICK'], [22, 'HUSTLE'], [26, 'SUCKER_PUNCH']],
+    evolves: { level: 30, into: 'ROLLER' },
+    look: { skin: SKIN.pale, hair: 0xc8b090, hairStyle: 'bun', top: 0xf0f0f0, topStyle: 'vest', pants: 0x2c2c34, prop: 'cards', shades: true },
+    dex: 'Deals a hand in four seconds flat. Has never lost a game she dealt, which is a statistical crime.',
+  },
+  ROLLER: {
+    name: 'High Roller Shirley', types: ['SLICK', 'PSYCHO'], base: { hp: 75, atk: 80, def: 65, spd: 90 }, catchRate: 45, baseExp: 170,
+    learnset: [[1, 'CARD_TRICK'], [1, 'FAST_TALK'], [1, 'HUSTLE'], [30, 'ALL_IN'], [34, 'MELTDOWN']],
+    look: { skin: SKIN.pale, hair: 0xe0d0b0, hairStyle: 'bun', top: 0x8c3c8c, topStyle: 'robe', pants: 0x2c2c34, prop: 'cards', shades: true, big: true },
+    dex: 'Wins big, loses bigger, tips in hundreds. Her lucky charm is a chip nobody else is allowed to see.',
+  },
+  FREDDY: {
+    name: 'Fireworks Freddy', types: ['STRAPPED', 'CHEM'], base: { hp: 55, atk: 75, def: 40, spd: 65 }, catchRate: 100, baseExp: 78,
+    learnset: [[1, 'SPIT'], [1, 'WARNING_SHOT'], [17, 'FUMES'], [20, 'ROMAN_CANDLE'], [25, 'CELEBRATORY'], [30, 'LAB_BLAST']],
+    look: { skin: SKIN.ruddy, hair: 0x3c2c20, hairStyle: 'short', top: 0xd04030, topStyle: 'tank', pants: 0x4c4c3c, prop: 'lantern' },
+    dex: 'Runs a roadside fireworks stand. His eyebrows are a rumor. Says "this one is a dud" before every explosion.',
+  },
+  BARRY: {
+    name: 'Billboard Barry', types: ['SLICK'], base: { hp: 65, atk: 55, def: 60, spd: 55 }, catchRate: 100, baseExp: 78,
+    learnset: [[1, 'FAST_TALK'], [1, 'CALL_NOW'], [18, 'THREE_CARD'], [22, 'MAD_SHIT'], [27, 'SUCKER_PUNCH']],
+    look: { skin: SKIN.tan, hair: 0x2c2c2c, hairStyle: 'short', top: 0x3c4c7c, topStyle: 'coat', pants: 0x2c2c3c, prop: 'phone', shades: true },
+    dex: 'Smiles at you from forty billboards. In person he is smaller and sues faster. Fees are a trade secret.',
+  },
+  NORA: {
+    name: 'Night Clerk Nora', types: ['PSYCHO'], base: { hp: 60, atk: 70, def: 55, spd: 70 }, catchRate: 75, baseExp: 88,
+    learnset: [[1, 'STARE'], [1, 'NO_VACANCY'], [18, 'RANT'], [22, 'CONSPIRACY'], [27, 'FAYGO'], [32, 'MELTDOWN']],
+    look: { skin: 0xe8d8d0, hair: 0x4c3c4c, hairStyle: 'bun', top: 0x7c6c8c, topStyle: 'sweater', pants: 0x3c3c4c, prop: 'phone' },
+    dex: 'Has not slept since the motel opened. Sees every guest, every stain, every secret. Wants to talk about none of it.',
+  },
+  RON: {
+    name: 'Roadkill Ron', types: ['FERAL'], base: { hp: 70, atk: 65, def: 55, spd: 50 }, catchRate: 130, baseExp: 76,
+    learnset: [[1, 'BITE'], [1, 'FLEAS'], [18, 'ROADKILL'], [22, 'LEECH'], [26, 'PIGEON_STORM']],
+    look: { skin: SKIN.ruddy, hair: 0x6c5c4c, hairStyle: 'cap', beard: 'full', top: 0x7c6c4c, topStyle: 'army', pants: 0x4c4c3c, prop: 'bag', big: true },
+    dex: 'Cooks what the highway provides. Everything is "chicken" if you believe hard enough. His chili has a following.',
+  },
+  WANDA: {
+    name: 'Wide-Awake Wanda', types: ['CHEM'], base: { hp: 55, atk: 65, def: 45, spd: 80 }, catchRate: 100, baseExp: 78,
+    learnset: [[1, 'TWITCH'], [1, 'PEP_PILLS'], [18, 'DIESEL_FUMES'], [22, 'BAD_TRIP'], [26, 'TWEAK_OUT'], [30, 'CHEM_BURN']],
+    look: { skin: SKIN.tan, hair: 0xa07040, hairStyle: 'wild', top: 0x4c8c9c, topStyle: 'tank', pants: 0x3c4c6c, prop: 'pills' },
+    dex: 'Drives three days on gas station energy pills and a prayer. Has seen the road dance. It was not a good dancer.',
+  },
+  IKE: {
+    name: 'Ice Bucket Ike', types: ['BOOZE'], base: { hp: 75, atk: 60, def: 65, spd: 35 }, catchRate: 130, baseExp: 76,
+    learnset: [[1, 'SHOVE'], [1, 'BEER_BREATH'], [18, 'ICE_BUCKET'], [22, 'FORTY_SMASH'], [26, 'LIQUID_COURAGE'], [30, 'MOONSHINE']],
+    look: { skin: SKIN.ruddy, hair: 0xb8b4a8, hairStyle: 'bald', top: 0xd8d0b0, topStyle: 'tank', pants: 0x5c5c7c, prop: 'bottle', nose: 0xe05050, big: true },
+    dex: 'Lives next to the motel ice machine. Not a single cube has left that machine without his blessing.',
+  },
 } satisfies Record<string, SpeciesDef>;
 
 export type SpeciesId = keyof typeof SPECIES;

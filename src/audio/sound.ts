@@ -416,6 +416,30 @@ const TRACKS: Record<string, Track> = {
       { wave: 'hat', vol: 0.025, notes: '. . x . . . x . . . x . . x . .' },
     ],
   },
+  // Highway 9: open-road country rock with a twangy lead and chopped offbeat chords. G mixolydian. 64 steps.
+  highway: {
+    bpm: 118,
+    voices: [
+      { wave: 'triangle', vol: 0.24, notes: 'G2 . D3 . G2 . D3 . G2 . D3 . G2 . B2 . F2 . C3 . F2 . C3 . F2 . C3 . F2 . A2 . C3 . G2 . C3 . G2 . G2 . D3 . G2 . D3 . D2 . A2 . D3 . A2 . D2 . A2 . C3 . D3 .' },
+      { wave: 'square', vol: 0.06, notes: 'B4 - D5 - G5 - D5 B4 A4 - B4 D5 - - . . A4 - C5 - F5 - E5 C5 C5 - - A4 C5 - - . E5 - G5 - E5 - D5 C5 B4 - D5 - B4 - G4 A4 A4 - D5 - C5 - A4 - G4 - - A4 B4 - . .' },
+      { wave: 'square', vol: 0.02, notes: '. D4 . D4 . D4 . D4 . D4 . D4 . D4 . D4 . A3 . A3 . A3 . A3 . A3 . A3 . A3 . A3 . E4 . E4 . E4 . E4 . D4 . D4 . D4 . D4 . A3 . A3 . A3 . A3 . A3 . A3 . A3 . A3' },
+      { wave: 'kick', vol: 0.3, notes: 'x . . . x . x .' },
+      { wave: 'snare', vol: 0.08, notes: '. . x . . . x .' },
+      { wave: 'hat', vol: 0.03, notes: 'x x x x x x x x' },
+    ],
+  },
+  // The motel strip: a slow neon lounge, B-flat jazz, a sleepy vibraphone-ish triangle. 64 steps.
+  strip: {
+    bpm: 84,
+    voices: [
+      { wave: 'triangle', vol: 0.22, notes: 'A#1 . D2 . F2 . D2 . G1 . A#1 . D2 . A#1 . C2 . D#2 . G2 . D#2 . F1 . A1 . C2 . D#2 . A#1 . D2 . F2 . A2 . G1 . D2 . G2 . F2 . D#2 . G2 . A#2 . G2 . F2 . A2 . C3 . A2 .' },
+      { wave: 'triangle', vol: 0.11, notes: 'D5 - - - F5 - - . G5 - F5 - D5 - - . D#5 - - - G5 - F5 D#5 C5 - - - A4 - - . D5 - F5 - A5 - - . G5 - - F5 D5 - A#4 . G5 - - - D#5 - D5 - C5 - - - - - . .' },
+      { wave: 'square', vol: 0.02, notes: 'D4 - - - - - - - A#3 - - - - - - - D#4 - - - - - - - A3 - - - - - - - D4 - - - - - - - A#3 - - - - - - - G3 - - - - - - - A3 - - - - - - -' },
+      { wave: 'kick', vol: 0.2, notes: 'x . . . . . . .' },
+      { wave: 'snare', vol: 0.05, notes: '. . . . x . . .' },
+      { wave: 'hat', vol: 0.025, notes: 'x . . x x . . x' },
+    ],
+  },
   trainer: {
     bpm: 172,
     voices: [

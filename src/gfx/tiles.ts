@@ -196,6 +196,31 @@ function boxcar(p: Pix, half: 'left' | 'right', open: boolean, base = 0x8c3c2c) 
   }
 }
 
+/** A parked semi trailer seen from the side, on asphalt. */
+function semiTrailer(p: Pix, half: 'left' | 'right') {
+  asphalt(p);
+  const base = 0xdcdee4;
+  p.rect(0, 1, 16, 12, base);
+  p.rect(0, 1, 16, 1, 0xf4f6fa);
+  for (let x = 3; x < 16; x += 4) p.rect(x, 2, 1, 10, 0xb8bcc4);
+  p.rect(0, 12, 16, 1, 0x8c9098);
+  p.rect(0, 13, 16, 1, 0x3c3c44);
+  if (half === 'left') {
+    p.rect(0, 1, 1, 12, 0x8c9098);
+    p.rect(2, 14, 5, 2, 0x202024); // landing gear / nose wheels
+    p.rect(3, 5, 8, 3, 0x3c70c0); // a stripe and a logo-less badge
+    p.rect(3, 5, 8, 1, 0x5c90e0);
+  } else {
+    p.rect(15, 1, 1, 12, 0x8c9098);
+    p.rect(9, 14, 5, 2, 0x202024); // rear wheels
+    p.rect(3, 5, 5, 3, 0x3c70c0);
+    p.rect(3, 5, 5, 1, 0x5c90e0);
+    p.rect(11, 3, 4, 9, 0xc4c8d0); // rear door
+    p.rect(13, 3, 1, 9, 0x8c9098);
+    p.rect(11, 11, 4, 1, 0xd04040); // bumper light strip
+  }
+}
+
 // ---------- outdoor legend ----------
 export const OUTDOOR: TileDef[] = [
   { ch: '.', draw: (p) => grass(p) },
@@ -751,6 +776,108 @@ export const OUTDOOR: TileDef[] = [
       p.rect(8, 10, 3, 1, 0x5c4830);
       p.set(3, 12, 0xd04040);
       p.set(13, 4, 0x60a0d0);
+    },
+  },
+
+  // ---- Highway 9 and the motel strip ----
+  // Motel roof: tar and gravel with a rooftop AC box.
+  {
+    ch: '$', solid: true, draw: (p) => {
+      flatRoof(p, 0x6c6a72);
+      p.speckle(0, 0, 16, 16, 0x8c8a92, 0.08, 93);
+      p.rect(0, 0, 16, 1, 0x8c8a92);
+      p.rect(8, 5, 6, 6, 0xb8bcc4);
+      p.rect(8, 5, 6, 1, 0xd8dce4);
+      p.rect(8, 10, 6, 1, 0x8c9098);
+      for (const x of [9, 11, 13]) p.rect(x, 6, 1, 4, 0x70747c);
+      p.rect(2, 11, 3, 2, 0x4c4a52);
+    },
+  },
+  // Motel wall with a numbered room door.
+  {
+    ch: '@', solid: true, draw: (p) => {
+      p.rect(0, 0, 16, 16, 0xe8d8b0);
+      p.speckle(0, 0, 16, 16, 0xd0c098, 0.1, 97);
+      p.rect(0, 0, 16, 1, 0xb8a878);
+      p.rect(0, 14, 16, 2, C.walkD);
+      p.rect(0, 14, 16, 1, C.walk);
+      p.rect(4, 3, 8, 11, 0x1c7c80);
+      p.rect(5, 4, 6, 5, 0x2c9c9c);
+      p.rect(5, 10, 6, 3, 0x2c9c9c);
+      p.rect(4, 3, 8, 1, 0x105458);
+      p.rect(10, 9, 1, 1, 0xe8c040);
+      p.rect(6, 1, 4, 2, 0xe8e0c8); // room number plate
+      p.set(7, 2, 0x303030);
+      p.set(9, 2, 0x303030);
+    },
+  },
+  // Motel office door: glass, with a little OPEN glow.
+  {
+    ch: ')', draw: (p) => {
+      p.rect(0, 0, 16, 16, 0xe8d8b0);
+      p.speckle(0, 0, 16, 16, 0xd0c098, 0.1, 97);
+      p.rect(0, 0, 16, 1, 0xb8a878);
+      p.rect(1, 2, 14, 14, 0xc8c8d0);
+      p.rect(2, 3, 12, 13, 0x6890b8);
+      p.rect(7, 3, 2, 13, 0xc8c8d0);
+      p.rect(3, 4, 2, 5, 0xa8c8e8);
+      p.rect(10, 5, 3, 2, 0xf06080); // OPEN
+      p.set(10, 5, 0xf8f8f8);
+      p.set(12, 5, 0xf8f8f8);
+    },
+  },
+  // The neon sign on a pole: SLEEP-EZ, with the NO of VACANCY half dead.
+  {
+    ch: '?', solid: true, draw: (p) => {
+      sidewalk(p);
+      p.rect(7, 9, 2, 7, 0x50505a);
+      p.rect(7, 9, 1, 7, 0x70707a);
+      p.rect(1, 0, 14, 10, 0x202028);
+      p.rect(2, 1, 12, 8, 0x3c1840);
+      p.rect(3, 2, 10, 2, 0xf060c0); // SLEEP
+      p.rect(3, 2, 10, 1, 0xff98e0);
+      for (const x of [4, 7, 10]) p.set(x, 3, 0x3c1840);
+      p.rect(3, 5, 10, 1, 0x60e0f0); // -EZ
+      p.rect(3, 7, 3, 1, 0xf06060); // NO
+      p.rect(8, 7, 5, 1, 0x60e0f0);
+      p.set(5, 7, 0x6c2c3c);
+    },
+  },
+  // Drained motel pool floor: pale blue cracked concrete, leaves and a puddle. Drifters live here.
+  {
+    ch: '/', enc: true, draw: (p) => {
+      p.rect(0, 0, 16, 16, 0x9cc4d4);
+      p.speckle(0, 0, 16, 16, 0x84acbc, 0.12, 101);
+      p.speckle(0, 0, 16, 16, 0xbcdce8, 0.06, 103);
+      p.line(2, 1, 6, 6, 0x5c7c8c);
+      p.line(6, 6, 5, 10, 0x5c7c8c);
+      p.line(5, 10, 9, 14, 0x5c7c8c);
+      p.oval(9, 8, 6, 4, 0x4c8cb0); // puddle
+      p.oval(10, 9, 3, 2, 0x78b8d8);
+      p.set(3, 12, 0x9c6c30);
+      p.set(4, 12, 0xc08040);
+      p.set(12, 3, 0xb87c38);
+      p.set(13, 3, 0x78602c);
+      p.set(1, 5, 0x8c5c2c);
+    },
+  },
+  // A parked semi trailer, two tiles wide: silver skin, rear doors on the right.
+  { ch: '<', solid: true, draw: (p) => semiTrailer(p, 'left') },
+  { ch: '>', solid: true, draw: (p) => semiTrailer(p, 'right') },
+  // Diesel pump.
+  {
+    ch: '`', solid: true, draw: (p) => {
+      asphalt(p);
+      p.rect(0, 14, 16, 2, C.walk);
+      p.rect(4, 1, 8, 14, 0x3c3c44);
+      p.rect(5, 2, 6, 13, 0xd0d0d4);
+      p.rect(5, 2, 6, 3, 0xe8c030); // DIESEL band
+      p.rect(6, 6, 4, 3, 0x203830);
+      p.rect(7, 7, 2, 1, 0x60e060);
+      p.rect(11, 6, 3, 1, 0x282830); // hose
+      p.rect(13, 6, 1, 6, 0x282830);
+      p.rect(12, 11, 2, 2, 0x606068);
+      p.rect(5, 12, 6, 1, 0x8c8c94);
     },
   },
 ];

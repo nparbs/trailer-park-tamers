@@ -137,6 +137,20 @@ export const MOVES = {
   METHANE: { name: 'Methane Leak', type: 'CHEM', power: 0, acc: 85, pp: 15, inflict: { status: 'sick', chance: 100 }, text: 'The ground itself burped.' },
   COMPACTOR: { name: 'Trash Compactor', type: 'SCRAP', power: 110, acc: 85, pp: 5, recoil: 0.2, text: 'Crunched them into a neat little cube.' },
 
+  // Highway 9 and the motel strip
+  JACKKNIFE: { name: 'Jackknife', type: 'TOUGH', power: 95, acc: 90, pp: 10, recoil: 0.25, text: 'Folded the whole rig in half. Traffic is backed up to Ohio.' },
+  AIR_HORN: { name: 'Air Horn', type: 'STREET', power: 0, acc: 100, pp: 20, stat: { who: 'foe', stat: 'acc', stages: -1 }, text: 'HOOOONNNNK. Everyone within a mile lost a year of hearing.' },
+  DIESEL_FUMES: { name: 'Diesel Fumes', type: 'CHEM', power: 60, acc: 100, pp: 20, inflict: { status: 'sick', chance: 30 }, text: 'Rolling coal, right in the face.' },
+  CARD_TRICK: { name: 'Card Trick', type: 'SLICK', power: 70, acc: 100, pp: 15, text: 'Is this your card? It is now stuck in your forehead.' },
+  ALL_IN: { name: 'All In', type: 'SLICK', power: 105, acc: 80, pp: 5, recoil: 0.3, text: 'Pushed every chip to the middle. Nobody blinked.' },
+  CALL_NOW: { name: 'Call Now', type: 'SLICK', power: 0, acc: 100, pp: 20, stat: { who: 'foe', stat: 'def', stages: -1 }, text: '"HURT? CALL BARRY! No fee unless he wins!"' },
+  ROMAN_CANDLE: { name: 'Roman Candle', type: 'STRAPPED', power: 85, acc: 90, pp: 10, text: 'Held it like a bazooka. Lit it like an idiot.' },
+  PEP_PILLS: { name: 'Pep Pills', type: 'CHEM', power: 0, acc: 0, pp: 15, stat: { who: 'self', stat: 'spd', stages: 2 }, text: 'Gas station special. Heart is doing a drum solo.' },
+  ROADKILL: { name: 'Roadkill', type: 'FERAL', power: 60, acc: 100, pp: 15, drain: 0.5, text: 'Still warm. Five-second rule is a suggestion.' },
+  ICE_BUCKET: { name: 'Ice Bucket', type: 'BOOZE', power: 65, acc: 95, pp: 15, inflict: { status: 'out', chance: 20 }, text: 'Dumped the whole bucket on their head. Cubes and all.' },
+  NO_VACANCY: { name: 'No Vacancy', type: 'PSYCHO', power: 0, acc: 90, pp: 15, inflict: { status: 'wasted', chance: 100 }, text: 'The sign flickered. Their mind did too.' },
+  HITCH_A_RIDE: { name: 'Hitch a Ride', type: 'STREET', power: 40, acc: 100, pp: 20, priority: 1, text: 'Thumb out. Foot in the door.' },
+
   // Taught by tutors (src/data/tutors.ts), not learned by levelling.
   BONG_CLEAR: { name: 'Bong Clear', type: 'CHEM', power: 70, acc: 95, pp: 15, inflict: { status: 'out', chance: 20 }, text: 'Cleared the whole bowl and coughed it in their face.' },
   COUCH_LOCK: { name: 'Couch Lock', type: 'CHEM', power: 0, acc: 90, pp: 20, stat: { who: 'foe', stat: 'spd', stages: -2 }, text: "They sank into the cushions. They live there now." },
